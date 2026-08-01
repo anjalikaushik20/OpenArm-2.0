@@ -1,0 +1,92 @@
+# Task 2 — Labeling schema for lerobot/aloha_static_coffee (pick-and-place, bimanual).
+#
+# Derived from watching episodes 0, 25, 49 (cam_high contact sheets + both wrist cameras), then
+# CORRECTED against the raw gripper channel once the video suggested a hypothesis that didn't
+# hold up numerically. Confirmed structure, all three episodes:
+#   left arm reaches and grasps a coffee pod (~frame 60-80)
+#   -> transports and inserts it into a coffee-machine fixture (~frame 80-560, release action
+#      visible as a gripper-value shift around frame 480-650, though it doesn't fully re-open)
+#   -> right arm, independently, reaches and grasps a separate object — a translucent
+#      dripper/filter basket, confirmed in the right wrist camera — much later (~frame 680-770)
+#   -> right arm transports and places it (~770-850) -> both arms retreat (~850-1100)
+#
+# My first pass over the cam_high video read this as a hand-to-hand HANDOFF (the pod is visible
+# in both wrist cameras around frame 100-300, which looked like a transfer). The gripper-channel
+# timing across all three episodes contradicts that: the left gripper closes at frame ~62-77 and
+# the right gripper doesn't close until frame ~688-764 — a >600-frame gap, far outside any
+# plausible handoff window. What's actually happening is two arms working two DIFFERENT objects
+# on their own schedule (left: pod: right: dripper basket), with the right arm's sub-task only
+# starting once the left arm's is underway — a lead_follow pattern, not a handoff. Keeping
+# `handoff` in coordination_phases below because it's a real pattern in bimanual manipulation
+# generally (and the weak-label detector in pipeline/weak_labels.py can find one if it exists),
+# but for THIS task it did not fire in any of the 50 episodes — see reports/weak_labels.json.
+#
+# Task 1 tie-in: task completion happens well before frame 1100 in every episode watched, and the
+# post-completion interval is retreat motion, not idle dwell — consistent with Task 1's rejection
+# of the "trailing dwell" hypothesis (idle-padding detector found only 7/50 episodes with any
+# padding, max 6 frames). The gap between true completion and frame 1100 is real, it's just not
+# visible to a speed threshold. `completion_frame` below is the only way to recover it.
+
+episode:
+  task_id: str                     # "coffee_static"
+  language_instruction: str        # free text, e.g. "pick up the coffee pod and insert it, then attach the dripper basket"; needed for Task 5 VLA fine-tuning
+  outcome: {success, partial, failure}
+  completion_frame: int | null     # frame at which the right arm completes basket placement. THE field Task 1 proved missing. null if never completed.
+  failure_mode: [missed_grasp, slip_after_grasp, wrong_placement, collision,
+                 drop, misalignment, timeout, none]
+  operator_id: str
+  lighting_condition: str
+  object_set: str                  # pod type / basket fixture identity, if it varies across episodes
+  difficulty: {easy, nominal, hard}
+
+segment:
+  # Bimanual (14-D = 2x7): a single global phase track can't represent two arms on independent
+  # schedules working different objects. Three parallel tracks instead.
+  tracks: [left_arm, right_arm, coordination]
+
+  # The vocabulary is split by WHO can produce each label, because an audit of the emitted
+  # labels found 6 of the original 11 declared phases never fired even once across 50 episodes,
+  # while `place_release` was emitted but never declared. A schema whose vocabulary half-matches
+  # its own pipeline's output is not a contract. Two lists instead of one:
+  #
+  #   arm_phases_auto  -- what pipeline/weak_labels.py actually emits. Verified against
+  #                       reports/weak_labels.json: every value here fires, nothing else does.
+  #   arm_phases_human -- finer distinctions a human annotator may refine an auto label INTO.
+  #                       The weak labeler cannot propose these because no state signal
+  #                       separates them (e.g. `align` vs `place` is a visual judgement, and
+  #                       `place`/`release` are emitted merged as `place_release` because the
+  #                       gripper channel gives one event, not two).
+  #
+  # Anything in _human is opt-in annotation work, not something the bootstrap provides -- which
+  # is the distinction the original single flat list obscured.
+  arm_phases_auto:  [idle, reach, grasp, transport, place_release, retreat]
+  arm_phases_human: [pre_grasp, lift, align, place, release, recover]
+  # coordination_phases: `lead_follow` is what's actually observed in all 50 episodes (left
+  # leads, right follows once left is underway). `handoff` and `synchronized` are kept in the
+  # taxonomy for bimanual tasks generally — the weak-label detector tests for handoff explicitly
+  # rather than assuming it — but did not fire here.
+  coordination_phases: [independent, lead_follow, synchronized, handoff]
+  fields: {start_frame, end_frame, track, phase, annotator_id, confidence}
+
+frame:
+  gripper_state: {open, closing, closed, opening}   # per arm
+  contact: bool                                      # per arm — true during grasp/transport/place
+  in_hand_object: str | null                          # per arm, e.g. "coffee_pod", "dripper_basket"
+  is_keyframe: bool                                   # bottleneck states for keyframe-based policies (grasp, place, release)
+  quality_weight: float                               # reused from Task 1's per-frame blur/flicker columns in audit_episodes.csv — one table, not two
+
+# Step 5 — egocentric-specific labels (wrist camera). Frame-level, not segment-level: contact
+# and visibility are per-frame properties, unlike joint-state phases which have duration.
+# See README "Egocentric" section for the budget reasoning behind each field, including gaze_proxy.
+egocentric_frame:
+  object_interaction:                  # HIGH value — the wrist view is the only place contact is visible
+    contact_interval: bool
+    active_object: str | null          # "coffee_pod" | "dripper_basket" | null
+    interaction_verb: [approach, touch, grasp, hold, insert, release, none]
+  coordination_phase: [search, approach, servo, contact, manipulate, withdraw]
+  failure_moment:                      # HIGH value — pre-seeded from Task 1 torque flags / Step 2 candidate_failure_frames
+    type: [slip, miss, collision, occlusion_hesitation, drop, none]
+  visibility:
+    target_in_frame: bool              # cheap, and directly explains language-grounding failures
+    self_occlusion: bool               # NOT a defect (Task 1) — expected, and often marks contact
+  gaze_proxy: bbox | null              # LOW priority — deprioritized, see README

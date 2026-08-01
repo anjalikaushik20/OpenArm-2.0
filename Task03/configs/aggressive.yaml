@@ -1,0 +1,25 @@
+# NOT recommended -- shipped to demonstrate that a risky filter with its cost quantified beats
+# not shipping it. blur_frac_gate drops the blurriest-quartile episodes; since blur correlates
+# with joint speed at r = -0.367 (Task 1), this is a slow-episode selector, not a pure
+# quality filter. See the curation report's action-histogram KS statistic for the measured cost.
+dataset:
+  repo_id: lerobot/aloha_static_coffee
+  out: /data/akaush39/open_arm/curated/coffee_aggressive
+
+transforms:
+  - {name: lag_correct, shift_frames: -5}
+  - {name: dwell_trim, source: completion_frame, fallback: gripper_release_knee, pad_frames: 25}
+  - {name: gripper_hysteresis, band: 0.15}
+
+gates:
+  - {name: no_nan}
+  - {name: timestamp_gaps, tolerance_s: 0.03}
+  - {name: blur_frac_gate, cam: cam_left_wrist, blur_frac_threshold: 0.1152}
+  - {name: min_length, frames: 300}
+
+annotations:
+  - {name: video_quality, cameras: [cam_left_wrist], blur_pct: 10}
+  - {name: torque_review}
+  - {name: structural_outlier, z_threshold: 3.5}
+
+smoothing: {enabled: false}

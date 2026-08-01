@@ -1,0 +1,76 @@
+{
+  "note": "weak-label vs. manual correction on 2 episodes (0, 25) x 2 arms \u2014 NOT true multi-annotator IAA (no second annotator available). Measures correction effort saved by the bootstrap, not label reliability.",
+  "boundary_tolerance_frames": 5,
+  "boundary_tolerance_rationale": "matches Task 1's measured 0-5 frame action-state lag",
+  "per_episode": {
+    "0": {
+      "left_arm": {
+        "tiou": 0.4825311869868498,
+        "f1_at_0.25": 0.8000000000000002,
+        "f1_at_0.25_detail": {
+          "precision": 0.8,
+          "recall": 0.8,
+          "f1": 0.8000000000000002,
+          "tp": 4,
+          "n_pred": 5,
+          "n_gt": 5
+        },
+        "mof_tolerant_5frames": 0.6118181818181818,
+        "n_weak_segments": 5,
+        "n_manual_segments": 5
+      },
+      "right_arm": {
+        "tiou": 0.7061132743999924,
+        "f1_at_0.25": 0.625,
+        "f1_at_0.25_detail": {
+          "precision": 0.5,
+          "recall": 0.8333333333333334,
+          "f1": 0.625,
+          "tp": 5,
+          "n_pred": 10,
+          "n_gt": 6
+        },
+        "mof_tolerant_5frames": 0.6563636363636364,
+        "n_weak_segments": 10,
+        "n_manual_segments": 6
+      }
+    },
+    "25": {
+      "left_arm": {
+        "tiou": 0.5261361626878868,
+        "f1_at_0.25": 0.6666666666666666,
+        "f1_at_0.25_detail": {
+          "precision": 0.5714285714285714,
+          "recall": 0.8,
+          "f1": 0.6666666666666666,
+          "tp": 4,
+          "n_pred": 7,
+          "n_gt": 5
+        },
+        "mof_tolerant_5frames": 0.6609090909090909,
+        "n_weak_segments": 7,
+        "n_manual_segments": 5
+      },
+      "right_arm": {
+        "tiou": 0.6429658673315024,
+        "f1_at_0.25": 0.5263157894736842,
+        "f1_at_0.25_detail": {
+          "precision": 0.38461538461538464,
+          "recall": 0.8333333333333334,
+          "f1": 0.5263157894736842,
+          "tp": 5,
+          "n_pred": 13,
+          "n_gt": 6
+        },
+        "mof_tolerant_5frames": 0.5790909090909091,
+        "n_weak_segments": 13,
+        "n_manual_segments": 6
+      }
+    }
+  },
+  "aggregate": {
+    "mean_tiou": 0.5894366228515578,
+    "mean_f1_at_0.25": 0.6544956140350877,
+    "mean_mof_tolerant_5frames": 0.6270454545454545
+  }
+}

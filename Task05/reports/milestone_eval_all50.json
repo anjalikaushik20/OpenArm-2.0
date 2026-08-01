@@ -1,0 +1,4369 @@
+{
+  "protocol": "teacher-forced open-loop; model sees REAL observations every frame and its predictions drive nothing. UPPER BOUND on rollout success -- no compounding error.",
+  "criterion": "Task 4 M1-M4: pod grasped -> placed -> basket grasped -> seated, in order, with minimum hold durations",
+  "val_episodes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49
+  ],
+  "n_val_frames": 43837,
+  "ground_truth": {
+    "n_success": 50,
+    "n_episodes": 50,
+    "milestones_hit": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "per_episode": {
+      "0": {
+        "milestones": {
+          "M1_pod_grasped": 76,
+          "M2_pod_placed": 223,
+          "M3_basket_grasped": 763,
+          "M4_basket_seated": 829
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "1": {
+        "milestones": {
+          "M1_pod_grasped": 69,
+          "M2_pod_placed": 691,
+          "M3_basket_grasped": 855,
+          "M4_basket_seated": 915
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "2": {
+        "milestones": {
+          "M1_pod_grasped": 76,
+          "M2_pod_placed": 543,
+          "M3_basket_grasped": 686,
+          "M4_basket_seated": 747
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "3": {
+        "milestones": {
+          "M1_pod_grasped": 68,
+          "M2_pod_placed": 544,
+          "M3_basket_grasped": 709,
+          "M4_basket_seated": 765
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "4": {
+        "milestones": {
+          "M1_pod_grasped": 75,
+          "M2_pod_placed": 550,
+          "M3_basket_grasped": 695,
+          "M4_basket_seated": 757
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "5": {
+        "milestones": {
+          "M1_pod_grasped": 67,
+          "M2_pod_placed": 209,
+          "M3_basket_grasped": 680,
+          "M4_basket_seated": 746
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "6": {
+        "milestones": {
+          "M1_pod_grasped": 70,
+          "M2_pod_placed": 232,
+          "M3_basket_grasped": 778,
+          "M4_basket_seated": 881
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "7": {
+        "milestones": {
+          "M1_pod_grasped": 65,
+          "M2_pod_placed": 200,
+          "M3_basket_grasped": 674,
+          "M4_basket_seated": 747
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "8": {
+        "milestones": {
+          "M1_pod_grasped": 73,
+          "M2_pod_placed": 570,
+          "M3_basket_grasped": 747,
+          "M4_basket_seated": 812
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "9": {
+        "milestones": {
+          "M1_pod_grasped": 80,
+          "M2_pod_placed": 226,
+          "M3_basket_grasped": 861,
+          "M4_basket_seated": 966
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "10": {
+        "milestones": {
+          "M1_pod_grasped": 77,
+          "M2_pod_placed": 225,
+          "M3_basket_grasped": 821,
+          "M4_basket_seated": 905
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "11": {
+        "milestones": {
+          "M1_pod_grasped": 60,
+          "M2_pod_placed": 211,
+          "M3_basket_grasped": 740,
+          "M4_basket_seated": 808
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "12": {
+        "milestones": {
+          "M1_pod_grasped": 82,
+          "M2_pod_placed": 253,
+          "M3_basket_grasped": 835,
+          "M4_basket_seated": 908
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "13": {
+        "milestones": {
+          "M1_pod_grasped": 64,
+          "M2_pod_placed": 206,
+          "M3_basket_grasped": 842,
+          "M4_basket_seated": 922
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "14": {
+        "milestones": {
+          "M1_pod_grasped": 78,
+          "M2_pod_placed": 222,
+          "M3_basket_grasped": 806,
+          "M4_basket_seated": 870
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "15": {
+        "milestones": {
+          "M1_pod_grasped": 74,
+          "M2_pod_placed": 225,
+          "M3_basket_grasped": 921,
+          "M4_basket_seated": 995
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "16": {
+        "milestones": {
+          "M1_pod_grasped": 80,
+          "M2_pod_placed": 205,
+          "M3_basket_grasped": 730,
+          "M4_basket_seated": 799
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "17": {
+        "milestones": {
+          "M1_pod_grasped": 73,
+          "M2_pod_placed": 269,
+          "M3_basket_grasped": 828,
+          "M4_basket_seated": 882
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "18": {
+        "milestones": {
+          "M1_pod_grasped": 70,
+          "M2_pod_placed": 243,
+          "M3_basket_grasped": 838,
+          "M4_basket_seated": 914
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "19": {
+        "milestones": {
+          "M1_pod_grasped": 73,
+          "M2_pod_placed": 220,
+          "M3_basket_grasped": 784,
+          "M4_basket_seated": 866
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "20": {
+        "milestones": {
+          "M1_pod_grasped": 73,
+          "M2_pod_placed": 636,
+          "M3_basket_grasped": 917,
+          "M4_basket_seated": 991
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "21": {
+        "milestones": {
+          "M1_pod_grasped": 69,
+          "M2_pod_placed": 588,
+          "M3_basket_grasped": 774,
+          "M4_basket_seated": 849
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "22": {
+        "milestones": {
+          "M1_pod_grasped": 93,
+          "M2_pod_placed": 208,
+          "M3_basket_grasped": 783,
+          "M4_basket_seated": 855
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "23": {
+        "milestones": {
+          "M1_pod_grasped": 67,
+          "M2_pod_placed": 642,
+          "M3_basket_grasped": 818,
+          "M4_basket_seated": 882
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "24": {
+        "milestones": {
+          "M1_pod_grasped": 72,
+          "M2_pod_placed": 217,
+          "M3_basket_grasped": 766,
+          "M4_basket_seated": 851
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "25": {
+        "milestones": {
+          "M1_pod_grasped": 62,
+          "M2_pod_placed": 185,
+          "M3_basket_grasped": 688,
+          "M4_basket_seated": 763
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "26": {
+        "milestones": {
+          "M1_pod_grasped": 79,
+          "M2_pod_placed": 580,
+          "M3_basket_grasped": 741,
+          "M4_basket_seated": 803
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "27": {
+        "milestones": {
+          "M1_pod_grasped": 69,
+          "M2_pod_placed": 205,
+          "M3_basket_grasped": 761,
+          "M4_basket_seated": 821
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "28": {
+        "milestones": {
+          "M1_pod_grasped": 74,
+          "M2_pod_placed": 209,
+          "M3_basket_grasped": 835,
+          "M4_basket_seated": 903
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "29": {
+        "milestones": {
+          "M1_pod_grasped": 83,
+          "M2_pod_placed": 212,
+          "M3_basket_grasped": 719,
+          "M4_basket_seated": 801
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "30": {
+        "milestones": {
+          "M1_pod_grasped": 73,
+          "M2_pod_placed": 194,
+          "M3_basket_grasped": 758,
+          "M4_basket_seated": 850
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "31": {
+        "milestones": {
+          "M1_pod_grasped": 75,
+          "M2_pod_placed": 191,
+          "M3_basket_grasped": 757,
+          "M4_basket_seated": 828
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "32": {
+        "milestones": {
+          "M1_pod_grasped": 71,
+          "M2_pod_placed": 228,
+          "M3_basket_grasped": 801,
+          "M4_basket_seated": 899
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "33": {
+        "milestones": {
+          "M1_pod_grasped": 78,
+          "M2_pod_placed": 222,
+          "M3_basket_grasped": 748,
+          "M4_basket_seated": 813
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "34": {
+        "milestones": {
+          "M1_pod_grasped": 85,
+          "M2_pod_placed": 640,
+          "M3_basket_grasped": 795,
+          "M4_basket_seated": 872
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "35": {
+        "milestones": {
+          "M1_pod_grasped": 81,
+          "M2_pod_placed": 216,
+          "M3_basket_grasped": 795,
+          "M4_basket_seated": 850
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "36": {
+        "milestones": {
+          "M1_pod_grasped": 76,
+          "M2_pod_placed": 194,
+          "M3_basket_grasped": 710,
+          "M4_basket_seated": 792
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "37": {
+        "milestones": {
+          "M1_pod_grasped": 76,
+          "M2_pod_placed": 216,
+          "M3_basket_grasped": 708,
+          "M4_basket_seated": 775
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "38": {
+        "milestones": {
+          "M1_pod_grasped": 75,
+          "M2_pod_placed": 633,
+          "M3_basket_grasped": 907,
+          "M4_basket_seated": 963
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "39": {
+        "milestones": {
+          "M1_pod_grasped": 83,
+          "M2_pod_placed": 592,
+          "M3_basket_grasped": 858,
+          "M4_basket_seated": 933
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "40": {
+        "milestones": {
+          "M1_pod_grasped": 68,
+          "M2_pod_placed": 206,
+          "M3_basket_grasped": 711,
+          "M4_basket_seated": 775
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "41": {
+        "milestones": {
+          "M1_pod_grasped": 80,
+          "M2_pod_placed": 234,
+          "M3_basket_grasped": 860,
+          "M4_basket_seated": 934
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "42": {
+        "milestones": {
+          "M1_pod_grasped": 80,
+          "M2_pod_placed": 212,
+          "M3_basket_grasped": 782,
+          "M4_basket_seated": 854
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "43": {
+        "milestones": {
+          "M1_pod_grasped": 70,
+          "M2_pod_placed": 227,
+          "M3_basket_grasped": 780,
+          "M4_basket_seated": 851
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "44": {
+        "milestones": {
+          "M1_pod_grasped": 73,
+          "M2_pod_placed": 222,
+          "M3_basket_grasped": 730,
+          "M4_basket_seated": 830
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "45": {
+        "milestones": {
+          "M1_pod_grasped": 75,
+          "M2_pod_placed": 567,
+          "M3_basket_grasped": 727,
+          "M4_basket_seated": 793
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "46": {
+        "milestones": {
+          "M1_pod_grasped": 73,
+          "M2_pod_placed": 621,
+          "M3_basket_grasped": 799,
+          "M4_basket_seated": 864
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "47": {
+        "milestones": {
+          "M1_pod_grasped": 66,
+          "M2_pod_placed": 222,
+          "M3_basket_grasped": 780,
+          "M4_basket_seated": 862
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "48": {
+        "milestones": {
+          "M1_pod_grasped": 83,
+          "M2_pod_placed": 644,
+          "M3_basket_grasped": 821,
+          "M4_basket_seated": 884
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "49": {
+        "milestones": {
+          "M1_pod_grasped": 71,
+          "M2_pod_placed": 222,
+          "M3_basket_grasped": 743,
+          "M4_basket_seated": 809
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      }
+    }
+  },
+  "quantisation_ceiling": {
+    "n_success": 50,
+    "n_episodes": 50,
+    "milestones_hit": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "per_episode": {
+      "0": {
+        "milestones": {
+          "M1_pod_grasped": 76,
+          "M2_pod_placed": 223,
+          "M3_basket_grasped": 763,
+          "M4_basket_seated": 829
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "1": {
+        "milestones": {
+          "M1_pod_grasped": 69,
+          "M2_pod_placed": 691,
+          "M3_basket_grasped": 855,
+          "M4_basket_seated": 916
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "2": {
+        "milestones": {
+          "M1_pod_grasped": 76,
+          "M2_pod_placed": 543,
+          "M3_basket_grasped": 686,
+          "M4_basket_seated": 747
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "3": {
+        "milestones": {
+          "M1_pod_grasped": 68,
+          "M2_pod_placed": 544,
+          "M3_basket_grasped": 709,
+          "M4_basket_seated": 765
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "4": {
+        "milestones": {
+          "M1_pod_grasped": 75,
+          "M2_pod_placed": 550,
+          "M3_basket_grasped": 695,
+          "M4_basket_seated": 756
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "5": {
+        "milestones": {
+          "M1_pod_grasped": 67,
+          "M2_pod_placed": 209,
+          "M3_basket_grasped": 680,
+          "M4_basket_seated": 746
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "6": {
+        "milestones": {
+          "M1_pod_grasped": 70,
+          "M2_pod_placed": 232,
+          "M3_basket_grasped": 777,
+          "M4_basket_seated": 882
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "7": {
+        "milestones": {
+          "M1_pod_grasped": 65,
+          "M2_pod_placed": 200,
+          "M3_basket_grasped": 674,
+          "M4_basket_seated": 747
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "8": {
+        "milestones": {
+          "M1_pod_grasped": 73,
+          "M2_pod_placed": 570,
+          "M3_basket_grasped": 747,
+          "M4_basket_seated": 812
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "9": {
+        "milestones": {
+          "M1_pod_grasped": 80,
+          "M2_pod_placed": 226,
+          "M3_basket_grasped": 861,
+          "M4_basket_seated": 966
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "10": {
+        "milestones": {
+          "M1_pod_grasped": 77,
+          "M2_pod_placed": 225,
+          "M3_basket_grasped": 821,
+          "M4_basket_seated": 905
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "11": {
+        "milestones": {
+          "M1_pod_grasped": 60,
+          "M2_pod_placed": 211,
+          "M3_basket_grasped": 740,
+          "M4_basket_seated": 808
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "12": {
+        "milestones": {
+          "M1_pod_grasped": 81,
+          "M2_pod_placed": 253,
+          "M3_basket_grasped": 835,
+          "M4_basket_seated": 908
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "13": {
+        "milestones": {
+          "M1_pod_grasped": 65,
+          "M2_pod_placed": 206,
+          "M3_basket_grasped": 842,
+          "M4_basket_seated": 922
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "14": {
+        "milestones": {
+          "M1_pod_grasped": 78,
+          "M2_pod_placed": 222,
+          "M3_basket_grasped": 806,
+          "M4_basket_seated": 870
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "15": {
+        "milestones": {
+          "M1_pod_grasped": 74,
+          "M2_pod_placed": 225,
+          "M3_basket_grasped": 921,
+          "M4_basket_seated": 995
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "16": {
+        "milestones": {
+          "M1_pod_grasped": 80,
+          "M2_pod_placed": 205,
+          "M3_basket_grasped": 730,
+          "M4_basket_seated": 799
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "17": {
+        "milestones": {
+          "M1_pod_grasped": 74,
+          "M2_pod_placed": 269,
+          "M3_basket_grasped": 828,
+          "M4_basket_seated": 882
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "18": {
+        "milestones": {
+          "M1_pod_grasped": 71,
+          "M2_pod_placed": 243,
+          "M3_basket_grasped": 838,
+          "M4_basket_seated": 914
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "19": {
+        "milestones": {
+          "M1_pod_grasped": 73,
+          "M2_pod_placed": 220,
+          "M3_basket_grasped": 784,
+          "M4_basket_seated": 866
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "20": {
+        "milestones": {
+          "M1_pod_grasped": 73,
+          "M2_pod_placed": 636,
+          "M3_basket_grasped": 917,
+          "M4_basket_seated": 991
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "21": {
+        "milestones": {
+          "M1_pod_grasped": 69,
+          "M2_pod_placed": 588,
+          "M3_basket_grasped": 774,
+          "M4_basket_seated": 849
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "22": {
+        "milestones": {
+          "M1_pod_grasped": 93,
+          "M2_pod_placed": 208,
+          "M3_basket_grasped": 783,
+          "M4_basket_seated": 855
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "23": {
+        "milestones": {
+          "M1_pod_grasped": 67,
+          "M2_pod_placed": 642,
+          "M3_basket_grasped": 818,
+          "M4_basket_seated": 883
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "24": {
+        "milestones": {
+          "M1_pod_grasped": 72,
+          "M2_pod_placed": 217,
+          "M3_basket_grasped": 767,
+          "M4_basket_seated": 851
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "25": {
+        "milestones": {
+          "M1_pod_grasped": 62,
+          "M2_pod_placed": 185,
+          "M3_basket_grasped": 688,
+          "M4_basket_seated": 764
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "26": {
+        "milestones": {
+          "M1_pod_grasped": 79,
+          "M2_pod_placed": 580,
+          "M3_basket_grasped": 741,
+          "M4_basket_seated": 803
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "27": {
+        "milestones": {
+          "M1_pod_grasped": 69,
+          "M2_pod_placed": 205,
+          "M3_basket_grasped": 760,
+          "M4_basket_seated": 821
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "28": {
+        "milestones": {
+          "M1_pod_grasped": 74,
+          "M2_pod_placed": 209,
+          "M3_basket_grasped": 835,
+          "M4_basket_seated": 903
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "29": {
+        "milestones": {
+          "M1_pod_grasped": 83,
+          "M2_pod_placed": 212,
+          "M3_basket_grasped": 719,
+          "M4_basket_seated": 801
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "30": {
+        "milestones": {
+          "M1_pod_grasped": 73,
+          "M2_pod_placed": 194,
+          "M3_basket_grasped": 758,
+          "M4_basket_seated": 850
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "31": {
+        "milestones": {
+          "M1_pod_grasped": 75,
+          "M2_pod_placed": 191,
+          "M3_basket_grasped": 757,
+          "M4_basket_seated": 828
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "32": {
+        "milestones": {
+          "M1_pod_grasped": 71,
+          "M2_pod_placed": 229,
+          "M3_basket_grasped": 801,
+          "M4_basket_seated": 900
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "33": {
+        "milestones": {
+          "M1_pod_grasped": 78,
+          "M2_pod_placed": 222,
+          "M3_basket_grasped": 748,
+          "M4_basket_seated": 813
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "34": {
+        "milestones": {
+          "M1_pod_grasped": 85,
+          "M2_pod_placed": 640,
+          "M3_basket_grasped": 795,
+          "M4_basket_seated": 872
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "35": {
+        "milestones": {
+          "M1_pod_grasped": 81,
+          "M2_pod_placed": 216,
+          "M3_basket_grasped": 795,
+          "M4_basket_seated": 850
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "36": {
+        "milestones": {
+          "M1_pod_grasped": 76,
+          "M2_pod_placed": 194,
+          "M3_basket_grasped": 710,
+          "M4_basket_seated": 792
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "37": {
+        "milestones": {
+          "M1_pod_grasped": 76,
+          "M2_pod_placed": 216,
+          "M3_basket_grasped": 707,
+          "M4_basket_seated": 776
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "38": {
+        "milestones": {
+          "M1_pod_grasped": 75,
+          "M2_pod_placed": 633,
+          "M3_basket_grasped": 907,
+          "M4_basket_seated": 963
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "39": {
+        "milestones": {
+          "M1_pod_grasped": 83,
+          "M2_pod_placed": 592,
+          "M3_basket_grasped": 859,
+          "M4_basket_seated": 932
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "40": {
+        "milestones": {
+          "M1_pod_grasped": 68,
+          "M2_pod_placed": 206,
+          "M3_basket_grasped": 711,
+          "M4_basket_seated": 775
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "41": {
+        "milestones": {
+          "M1_pod_grasped": 79,
+          "M2_pod_placed": 234,
+          "M3_basket_grasped": 860,
+          "M4_basket_seated": 934
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "42": {
+        "milestones": {
+          "M1_pod_grasped": 80,
+          "M2_pod_placed": 212,
+          "M3_basket_grasped": 782,
+          "M4_basket_seated": 854
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "43": {
+        "milestones": {
+          "M1_pod_grasped": 69,
+          "M2_pod_placed": 227,
+          "M3_basket_grasped": 780,
+          "M4_basket_seated": 851
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "44": {
+        "milestones": {
+          "M1_pod_grasped": 73,
+          "M2_pod_placed": 222,
+          "M3_basket_grasped": 730,
+          "M4_basket_seated": 830
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "45": {
+        "milestones": {
+          "M1_pod_grasped": 75,
+          "M2_pod_placed": 567,
+          "M3_basket_grasped": 727,
+          "M4_basket_seated": 793
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "46": {
+        "milestones": {
+          "M1_pod_grasped": 73,
+          "M2_pod_placed": 621,
+          "M3_basket_grasped": 799,
+          "M4_basket_seated": 864
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "47": {
+        "milestones": {
+          "M1_pod_grasped": 66,
+          "M2_pod_placed": 221,
+          "M3_basket_grasped": 780,
+          "M4_basket_seated": 862
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "48": {
+        "milestones": {
+          "M1_pod_grasped": 83,
+          "M2_pod_placed": 644,
+          "M3_basket_grasped": 821,
+          "M4_basket_seated": 884
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "49": {
+        "milestones": {
+          "M1_pod_grasped": 71,
+          "M2_pod_placed": 222,
+          "M3_basket_grasped": 743,
+          "M4_basket_seated": 809
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      }
+    }
+  },
+  "frozen_action_closed_loop": {
+    "n_success": 0,
+    "n_episodes": 50,
+    "milestones_hit": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "per_episode": {
+      "0": {
+        "milestones": {
+          "M1_pod_grasped": null,
+          "M2_pod_placed": null,
+          "M3_basket_grasped": null,
+          "M4_basket_seated": null
+        },
+        "n_milestones_hit": 0,
+        "staged_score": "0/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": false
+      },
+      "1": {
+        "milestones": {
+          "M1_pod_grasped": null,
+          "M2_pod_placed": null,
+          "M3_basket_grasped": null,
+          "M4_basket_seated": null
+        },
+        "n_milestones_hit": 0,
+        "staged_score": "0/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": false
+      },
+      "2": {
+        "milestones": {
+          "M1_pod_grasped": null,
+          "M2_pod_placed": null,
+          "M3_basket_grasped": null,
+          "M4_basket_seated": null
+        },
+        "n_milestones_hit": 0,
+        "staged_score": "0/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": false
+      },
+      "3": {
+        "milestones": {
+          "M1_pod_grasped": null,
+          "M2_pod_placed": null,
+          "M3_basket_grasped": null,
+          "M4_basket_seated": null
+        },
+        "n_milestones_hit": 0,
+        "staged_score": "0/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": false
+      },
+      "4": {
+        "milestones": {
+          "M1_pod_grasped": null,
+          "M2_pod_placed": null,
+          "M3_basket_grasped": null,
+          "M4_basket_seated": null
+        },
+        "n_milestones_hit": 0,
+        "staged_score": "0/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": false
+      },
+      "5": {
+        "milestones": {
+          "M1_pod_grasped": null,
+          "M2_pod_placed": null,
+          "M3_basket_grasped": null,
+          "M4_basket_seated": null
+        },
+        "n_milestones_hit": 0,
+        "staged_score": "0/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": false
+      },
+      "6": {
+        "milestones": {
+          "M1_pod_grasped": null,
+          "M2_pod_placed": null,
+          "M3_basket_grasped": null,
+          "M4_basket_seated": null
+        },
+        "n_milestones_hit": 0,
+        "staged_score": "0/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": false
+      },
+      "7": {
+        "milestones": {
+          "M1_pod_grasped": null,
+          "M2_pod_placed": null,
+          "M3_basket_grasped": null,
+          "M4_basket_seated": null
+        },
+        "n_milestones_hit": 0,
+        "staged_score": "0/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": false
+      },
+      "8": {
+        "milestones": {
+          "M1_pod_grasped": null,
+          "M2_pod_placed": null,
+          "M3_basket_grasped": null,
+          "M4_basket_seated": null
+        },
+        "n_milestones_hit": 0,
+        "staged_score": "0/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": false
+      },
+      "9": {
+        "milestones": {
+          "M1_pod_grasped": null,
+          "M2_pod_placed": null,
+          "M3_basket_grasped": null,
+          "M4_basket_seated": null
+        },
+        "n_milestones_hit": 0,
+        "staged_score": "0/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": false
+      },
+      "10": {
+        "milestones": {
+          "M1_pod_grasped": null,
+          "M2_pod_placed": null,
+          "M3_basket_grasped": null,
+          "M4_basket_seated": null
+        },
+        "n_milestones_hit": 0,
+        "staged_score": "0/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": false
+      },
+      "11": {
+        "milestones": {
+          "M1_pod_grasped": null,
+          "M2_pod_placed": null,
+          "M3_basket_grasped": null,
+          "M4_basket_seated": null
+        },
+        "n_milestones_hit": 0,
+        "staged_score": "0/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": false
+      },
+      "12": {
+        "milestones": {
+          "M1_pod_grasped": null,
+          "M2_pod_placed": null,
+          "M3_basket_grasped": null,
+          "M4_basket_seated": null
+        },
+        "n_milestones_hit": 0,
+        "staged_score": "0/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": false
+      },
+      "13": {
+        "milestones": {
+          "M1_pod_grasped": null,
+          "M2_pod_placed": null,
+          "M3_basket_grasped": null,
+          "M4_basket_seated": null
+        },
+        "n_milestones_hit": 0,
+        "staged_score": "0/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": false
+      },
+      "14": {
+        "milestones": {
+          "M1_pod_grasped": null,
+          "M2_pod_placed": null,
+          "M3_basket_grasped": null,
+          "M4_basket_seated": null
+        },
+        "n_milestones_hit": 0,
+        "staged_score": "0/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": false
+      },
+      "15": {
+        "milestones": {
+          "M1_pod_grasped": null,
+          "M2_pod_placed": null,
+          "M3_basket_grasped": null,
+          "M4_basket_seated": null
+        },
+        "n_milestones_hit": 0,
+        "staged_score": "0/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": false
+      },
+      "16": {
+        "milestones": {
+          "M1_pod_grasped": null,
+          "M2_pod_placed": null,
+          "M3_basket_grasped": null,
+          "M4_basket_seated": null
+        },
+        "n_milestones_hit": 0,
+        "staged_score": "0/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": false
+      },
+      "17": {
+        "milestones": {
+          "M1_pod_grasped": null,
+          "M2_pod_placed": null,
+          "M3_basket_grasped": null,
+          "M4_basket_seated": null
+        },
+        "n_milestones_hit": 0,
+        "staged_score": "0/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": false
+      },
+      "18": {
+        "milestones": {
+          "M1_pod_grasped": null,
+          "M2_pod_placed": null,
+          "M3_basket_grasped": null,
+          "M4_basket_seated": null
+        },
+        "n_milestones_hit": 0,
+        "staged_score": "0/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": false
+      },
+      "19": {
+        "milestones": {
+          "M1_pod_grasped": null,
+          "M2_pod_placed": null,
+          "M3_basket_grasped": null,
+          "M4_basket_seated": null
+        },
+        "n_milestones_hit": 0,
+        "staged_score": "0/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": false
+      },
+      "20": {
+        "milestones": {
+          "M1_pod_grasped": null,
+          "M2_pod_placed": null,
+          "M3_basket_grasped": null,
+          "M4_basket_seated": null
+        },
+        "n_milestones_hit": 0,
+        "staged_score": "0/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": false
+      },
+      "21": {
+        "milestones": {
+          "M1_pod_grasped": null,
+          "M2_pod_placed": null,
+          "M3_basket_grasped": null,
+          "M4_basket_seated": null
+        },
+        "n_milestones_hit": 0,
+        "staged_score": "0/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": false
+      },
+      "22": {
+        "milestones": {
+          "M1_pod_grasped": null,
+          "M2_pod_placed": null,
+          "M3_basket_grasped": null,
+          "M4_basket_seated": null
+        },
+        "n_milestones_hit": 0,
+        "staged_score": "0/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": false
+      },
+      "23": {
+        "milestones": {
+          "M1_pod_grasped": null,
+          "M2_pod_placed": null,
+          "M3_basket_grasped": null,
+          "M4_basket_seated": null
+        },
+        "n_milestones_hit": 0,
+        "staged_score": "0/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": false
+      },
+      "24": {
+        "milestones": {
+          "M1_pod_grasped": null,
+          "M2_pod_placed": null,
+          "M3_basket_grasped": null,
+          "M4_basket_seated": null
+        },
+        "n_milestones_hit": 0,
+        "staged_score": "0/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": false
+      },
+      "25": {
+        "milestones": {
+          "M1_pod_grasped": null,
+          "M2_pod_placed": null,
+          "M3_basket_grasped": null,
+          "M4_basket_seated": null
+        },
+        "n_milestones_hit": 0,
+        "staged_score": "0/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": false
+      },
+      "26": {
+        "milestones": {
+          "M1_pod_grasped": null,
+          "M2_pod_placed": null,
+          "M3_basket_grasped": null,
+          "M4_basket_seated": null
+        },
+        "n_milestones_hit": 0,
+        "staged_score": "0/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": false
+      },
+      "27": {
+        "milestones": {
+          "M1_pod_grasped": null,
+          "M2_pod_placed": null,
+          "M3_basket_grasped": null,
+          "M4_basket_seated": null
+        },
+        "n_milestones_hit": 0,
+        "staged_score": "0/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": false
+      },
+      "28": {
+        "milestones": {
+          "M1_pod_grasped": null,
+          "M2_pod_placed": null,
+          "M3_basket_grasped": null,
+          "M4_basket_seated": null
+        },
+        "n_milestones_hit": 0,
+        "staged_score": "0/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": false
+      },
+      "29": {
+        "milestones": {
+          "M1_pod_grasped": null,
+          "M2_pod_placed": null,
+          "M3_basket_grasped": null,
+          "M4_basket_seated": null
+        },
+        "n_milestones_hit": 0,
+        "staged_score": "0/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": false
+      },
+      "30": {
+        "milestones": {
+          "M1_pod_grasped": null,
+          "M2_pod_placed": null,
+          "M3_basket_grasped": null,
+          "M4_basket_seated": null
+        },
+        "n_milestones_hit": 0,
+        "staged_score": "0/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": false
+      },
+      "31": {
+        "milestones": {
+          "M1_pod_grasped": null,
+          "M2_pod_placed": null,
+          "M3_basket_grasped": null,
+          "M4_basket_seated": null
+        },
+        "n_milestones_hit": 0,
+        "staged_score": "0/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": false
+      },
+      "32": {
+        "milestones": {
+          "M1_pod_grasped": null,
+          "M2_pod_placed": null,
+          "M3_basket_grasped": null,
+          "M4_basket_seated": null
+        },
+        "n_milestones_hit": 0,
+        "staged_score": "0/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": false
+      },
+      "33": {
+        "milestones": {
+          "M1_pod_grasped": null,
+          "M2_pod_placed": null,
+          "M3_basket_grasped": null,
+          "M4_basket_seated": null
+        },
+        "n_milestones_hit": 0,
+        "staged_score": "0/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": false
+      },
+      "34": {
+        "milestones": {
+          "M1_pod_grasped": null,
+          "M2_pod_placed": null,
+          "M3_basket_grasped": null,
+          "M4_basket_seated": null
+        },
+        "n_milestones_hit": 0,
+        "staged_score": "0/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": false
+      },
+      "35": {
+        "milestones": {
+          "M1_pod_grasped": null,
+          "M2_pod_placed": null,
+          "M3_basket_grasped": null,
+          "M4_basket_seated": null
+        },
+        "n_milestones_hit": 0,
+        "staged_score": "0/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": false
+      },
+      "36": {
+        "milestones": {
+          "M1_pod_grasped": null,
+          "M2_pod_placed": null,
+          "M3_basket_grasped": null,
+          "M4_basket_seated": null
+        },
+        "n_milestones_hit": 0,
+        "staged_score": "0/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": false
+      },
+      "37": {
+        "milestones": {
+          "M1_pod_grasped": null,
+          "M2_pod_placed": null,
+          "M3_basket_grasped": null,
+          "M4_basket_seated": null
+        },
+        "n_milestones_hit": 0,
+        "staged_score": "0/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": false
+      },
+      "38": {
+        "milestones": {
+          "M1_pod_grasped": null,
+          "M2_pod_placed": null,
+          "M3_basket_grasped": null,
+          "M4_basket_seated": null
+        },
+        "n_milestones_hit": 0,
+        "staged_score": "0/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": false
+      },
+      "39": {
+        "milestones": {
+          "M1_pod_grasped": null,
+          "M2_pod_placed": null,
+          "M3_basket_grasped": null,
+          "M4_basket_seated": null
+        },
+        "n_milestones_hit": 0,
+        "staged_score": "0/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": false
+      },
+      "40": {
+        "milestones": {
+          "M1_pod_grasped": null,
+          "M2_pod_placed": null,
+          "M3_basket_grasped": null,
+          "M4_basket_seated": null
+        },
+        "n_milestones_hit": 0,
+        "staged_score": "0/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": false
+      },
+      "41": {
+        "milestones": {
+          "M1_pod_grasped": null,
+          "M2_pod_placed": null,
+          "M3_basket_grasped": null,
+          "M4_basket_seated": null
+        },
+        "n_milestones_hit": 0,
+        "staged_score": "0/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": false
+      },
+      "42": {
+        "milestones": {
+          "M1_pod_grasped": null,
+          "M2_pod_placed": null,
+          "M3_basket_grasped": null,
+          "M4_basket_seated": null
+        },
+        "n_milestones_hit": 0,
+        "staged_score": "0/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": false
+      },
+      "43": {
+        "milestones": {
+          "M1_pod_grasped": null,
+          "M2_pod_placed": null,
+          "M3_basket_grasped": null,
+          "M4_basket_seated": null
+        },
+        "n_milestones_hit": 0,
+        "staged_score": "0/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": false
+      },
+      "44": {
+        "milestones": {
+          "M1_pod_grasped": null,
+          "M2_pod_placed": null,
+          "M3_basket_grasped": null,
+          "M4_basket_seated": null
+        },
+        "n_milestones_hit": 0,
+        "staged_score": "0/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": false
+      },
+      "45": {
+        "milestones": {
+          "M1_pod_grasped": null,
+          "M2_pod_placed": null,
+          "M3_basket_grasped": null,
+          "M4_basket_seated": null
+        },
+        "n_milestones_hit": 0,
+        "staged_score": "0/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": false
+      },
+      "46": {
+        "milestones": {
+          "M1_pod_grasped": null,
+          "M2_pod_placed": null,
+          "M3_basket_grasped": null,
+          "M4_basket_seated": null
+        },
+        "n_milestones_hit": 0,
+        "staged_score": "0/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": false
+      },
+      "47": {
+        "milestones": {
+          "M1_pod_grasped": null,
+          "M2_pod_placed": null,
+          "M3_basket_grasped": null,
+          "M4_basket_seated": null
+        },
+        "n_milestones_hit": 0,
+        "staged_score": "0/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": false
+      },
+      "48": {
+        "milestones": {
+          "M1_pod_grasped": null,
+          "M2_pod_placed": null,
+          "M3_basket_grasped": null,
+          "M4_basket_seated": null
+        },
+        "n_milestones_hit": 0,
+        "staged_score": "0/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": false
+      },
+      "49": {
+        "milestones": {
+          "M1_pod_grasped": null,
+          "M2_pod_placed": null,
+          "M3_basket_grasped": null,
+          "M4_basket_seated": null
+        },
+        "n_milestones_hit": 0,
+        "staged_score": "0/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": false
+      }
+    }
+  },
+  "predict_previous_teacher_forced": {
+    "n_success": 50,
+    "n_episodes": 50,
+    "milestones_hit": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "per_episode": {
+      "0": {
+        "milestones": {
+          "M1_pod_grasped": 77,
+          "M2_pod_placed": 224,
+          "M3_basket_grasped": 764,
+          "M4_basket_seated": 830
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "1": {
+        "milestones": {
+          "M1_pod_grasped": 70,
+          "M2_pod_placed": 692,
+          "M3_basket_grasped": 856,
+          "M4_basket_seated": 916
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "2": {
+        "milestones": {
+          "M1_pod_grasped": 77,
+          "M2_pod_placed": 544,
+          "M3_basket_grasped": 687,
+          "M4_basket_seated": 748
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "3": {
+        "milestones": {
+          "M1_pod_grasped": 69,
+          "M2_pod_placed": 545,
+          "M3_basket_grasped": 710,
+          "M4_basket_seated": 766
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "4": {
+        "milestones": {
+          "M1_pod_grasped": 76,
+          "M2_pod_placed": 551,
+          "M3_basket_grasped": 696,
+          "M4_basket_seated": 758
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "5": {
+        "milestones": {
+          "M1_pod_grasped": 68,
+          "M2_pod_placed": 210,
+          "M3_basket_grasped": 681,
+          "M4_basket_seated": 747
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "6": {
+        "milestones": {
+          "M1_pod_grasped": 71,
+          "M2_pod_placed": 233,
+          "M3_basket_grasped": 779,
+          "M4_basket_seated": 882
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "7": {
+        "milestones": {
+          "M1_pod_grasped": 66,
+          "M2_pod_placed": 201,
+          "M3_basket_grasped": 675,
+          "M4_basket_seated": 748
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "8": {
+        "milestones": {
+          "M1_pod_grasped": 74,
+          "M2_pod_placed": 571,
+          "M3_basket_grasped": 748,
+          "M4_basket_seated": 813
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "9": {
+        "milestones": {
+          "M1_pod_grasped": 81,
+          "M2_pod_placed": 227,
+          "M3_basket_grasped": 862,
+          "M4_basket_seated": 967
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "10": {
+        "milestones": {
+          "M1_pod_grasped": 78,
+          "M2_pod_placed": 226,
+          "M3_basket_grasped": 822,
+          "M4_basket_seated": 906
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "11": {
+        "milestones": {
+          "M1_pod_grasped": 61,
+          "M2_pod_placed": 212,
+          "M3_basket_grasped": 741,
+          "M4_basket_seated": 809
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "12": {
+        "milestones": {
+          "M1_pod_grasped": 83,
+          "M2_pod_placed": 254,
+          "M3_basket_grasped": 836,
+          "M4_basket_seated": 909
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "13": {
+        "milestones": {
+          "M1_pod_grasped": 65,
+          "M2_pod_placed": 207,
+          "M3_basket_grasped": 843,
+          "M4_basket_seated": 923
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "14": {
+        "milestones": {
+          "M1_pod_grasped": 79,
+          "M2_pod_placed": 223,
+          "M3_basket_grasped": 807,
+          "M4_basket_seated": 871
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "15": {
+        "milestones": {
+          "M1_pod_grasped": 75,
+          "M2_pod_placed": 226,
+          "M3_basket_grasped": 922,
+          "M4_basket_seated": 996
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "16": {
+        "milestones": {
+          "M1_pod_grasped": 81,
+          "M2_pod_placed": 206,
+          "M3_basket_grasped": 731,
+          "M4_basket_seated": 800
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "17": {
+        "milestones": {
+          "M1_pod_grasped": 74,
+          "M2_pod_placed": 270,
+          "M3_basket_grasped": 829,
+          "M4_basket_seated": 883
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "18": {
+        "milestones": {
+          "M1_pod_grasped": 71,
+          "M2_pod_placed": 244,
+          "M3_basket_grasped": 839,
+          "M4_basket_seated": 915
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "19": {
+        "milestones": {
+          "M1_pod_grasped": 74,
+          "M2_pod_placed": 221,
+          "M3_basket_grasped": 785,
+          "M4_basket_seated": 867
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "20": {
+        "milestones": {
+          "M1_pod_grasped": 74,
+          "M2_pod_placed": 637,
+          "M3_basket_grasped": 918,
+          "M4_basket_seated": 992
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "21": {
+        "milestones": {
+          "M1_pod_grasped": 70,
+          "M2_pod_placed": 589,
+          "M3_basket_grasped": 775,
+          "M4_basket_seated": 850
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "22": {
+        "milestones": {
+          "M1_pod_grasped": 94,
+          "M2_pod_placed": 209,
+          "M3_basket_grasped": 784,
+          "M4_basket_seated": 856
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "23": {
+        "milestones": {
+          "M1_pod_grasped": 68,
+          "M2_pod_placed": 643,
+          "M3_basket_grasped": 819,
+          "M4_basket_seated": 883
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "24": {
+        "milestones": {
+          "M1_pod_grasped": 73,
+          "M2_pod_placed": 218,
+          "M3_basket_grasped": 767,
+          "M4_basket_seated": 852
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "25": {
+        "milestones": {
+          "M1_pod_grasped": 63,
+          "M2_pod_placed": 186,
+          "M3_basket_grasped": 689,
+          "M4_basket_seated": 764
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "26": {
+        "milestones": {
+          "M1_pod_grasped": 80,
+          "M2_pod_placed": 581,
+          "M3_basket_grasped": 742,
+          "M4_basket_seated": 804
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "27": {
+        "milestones": {
+          "M1_pod_grasped": 70,
+          "M2_pod_placed": 206,
+          "M3_basket_grasped": 762,
+          "M4_basket_seated": 822
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "28": {
+        "milestones": {
+          "M1_pod_grasped": 75,
+          "M2_pod_placed": 210,
+          "M3_basket_grasped": 836,
+          "M4_basket_seated": 904
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "29": {
+        "milestones": {
+          "M1_pod_grasped": 84,
+          "M2_pod_placed": 213,
+          "M3_basket_grasped": 720,
+          "M4_basket_seated": 802
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "30": {
+        "milestones": {
+          "M1_pod_grasped": 74,
+          "M2_pod_placed": 195,
+          "M3_basket_grasped": 759,
+          "M4_basket_seated": 851
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "31": {
+        "milestones": {
+          "M1_pod_grasped": 76,
+          "M2_pod_placed": 192,
+          "M3_basket_grasped": 758,
+          "M4_basket_seated": 829
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "32": {
+        "milestones": {
+          "M1_pod_grasped": 72,
+          "M2_pod_placed": 229,
+          "M3_basket_grasped": 802,
+          "M4_basket_seated": 900
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "33": {
+        "milestones": {
+          "M1_pod_grasped": 79,
+          "M2_pod_placed": 223,
+          "M3_basket_grasped": 749,
+          "M4_basket_seated": 814
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "34": {
+        "milestones": {
+          "M1_pod_grasped": 86,
+          "M2_pod_placed": 641,
+          "M3_basket_grasped": 796,
+          "M4_basket_seated": 873
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "35": {
+        "milestones": {
+          "M1_pod_grasped": 82,
+          "M2_pod_placed": 217,
+          "M3_basket_grasped": 796,
+          "M4_basket_seated": 851
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "36": {
+        "milestones": {
+          "M1_pod_grasped": 77,
+          "M2_pod_placed": 195,
+          "M3_basket_grasped": 711,
+          "M4_basket_seated": 793
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "37": {
+        "milestones": {
+          "M1_pod_grasped": 77,
+          "M2_pod_placed": 217,
+          "M3_basket_grasped": 709,
+          "M4_basket_seated": 776
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "38": {
+        "milestones": {
+          "M1_pod_grasped": 76,
+          "M2_pod_placed": 634,
+          "M3_basket_grasped": 908,
+          "M4_basket_seated": 964
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "39": {
+        "milestones": {
+          "M1_pod_grasped": 84,
+          "M2_pod_placed": 593,
+          "M3_basket_grasped": 859,
+          "M4_basket_seated": 934
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "40": {
+        "milestones": {
+          "M1_pod_grasped": 69,
+          "M2_pod_placed": 207,
+          "M3_basket_grasped": 712,
+          "M4_basket_seated": 776
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "41": {
+        "milestones": {
+          "M1_pod_grasped": 81,
+          "M2_pod_placed": 235,
+          "M3_basket_grasped": 861,
+          "M4_basket_seated": 935
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "42": {
+        "milestones": {
+          "M1_pod_grasped": 81,
+          "M2_pod_placed": 213,
+          "M3_basket_grasped": 783,
+          "M4_basket_seated": 855
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "43": {
+        "milestones": {
+          "M1_pod_grasped": 71,
+          "M2_pod_placed": 228,
+          "M3_basket_grasped": 781,
+          "M4_basket_seated": 852
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "44": {
+        "milestones": {
+          "M1_pod_grasped": 74,
+          "M2_pod_placed": 223,
+          "M3_basket_grasped": 731,
+          "M4_basket_seated": 831
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "45": {
+        "milestones": {
+          "M1_pod_grasped": 76,
+          "M2_pod_placed": 568,
+          "M3_basket_grasped": 728,
+          "M4_basket_seated": 794
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "46": {
+        "milestones": {
+          "M1_pod_grasped": 74,
+          "M2_pod_placed": 622,
+          "M3_basket_grasped": 800,
+          "M4_basket_seated": 865
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "47": {
+        "milestones": {
+          "M1_pod_grasped": 67,
+          "M2_pod_placed": 223,
+          "M3_basket_grasped": 781,
+          "M4_basket_seated": 863
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "48": {
+        "milestones": {
+          "M1_pod_grasped": 84,
+          "M2_pod_placed": 645,
+          "M3_basket_grasped": 822,
+          "M4_basket_seated": 885
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "49": {
+        "milestones": {
+          "M1_pod_grasped": 72,
+          "M2_pod_placed": 223,
+          "M3_basket_grasped": 744,
+          "M4_basket_seated": 810
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      }
+    }
+  },
+  "policies": {
+    "lora_cam_left_wrist_s0": {
+      "n_success": 41,
+      "n_episodes": 50,
+      "milestones_hit": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "per_episode": {
+        "0": {
+          "milestones": {
+            "M1_pod_grasped": 76,
+            "M2_pod_placed": 223,
+            "M3_basket_grasped": 761,
+            "M4_basket_seated": 825
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "1": {
+          "milestones": {
+            "M1_pod_grasped": 71,
+            "M2_pod_placed": 690,
+            "M3_basket_grasped": 861,
+            "M4_basket_seated": 912
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "2": {
+          "milestones": {
+            "M1_pod_grasped": 77,
+            "M2_pod_placed": 545,
+            "M3_basket_grasped": 674,
+            "M4_basket_seated": 757
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "3": {
+          "milestones": {
+            "M1_pod_grasped": 66,
+            "M2_pod_placed": 544,
+            "M3_basket_grasped": 710,
+            "M4_basket_seated": 764
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "4": {
+          "milestones": {
+            "M1_pod_grasped": 75,
+            "M2_pod_placed": 550,
+            "M3_basket_grasped": 696,
+            "M4_basket_seated": 757
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "5": {
+          "milestones": {
+            "M1_pod_grasped": 68,
+            "M2_pod_placed": 207,
+            "M3_basket_grasped": 683,
+            "M4_basket_seated": 747
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "6": {
+          "milestones": {
+            "M1_pod_grasped": 70,
+            "M2_pod_placed": 233,
+            "M3_basket_grasped": 771,
+            "M4_basket_seated": 883
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "7": {
+          "milestones": {
+            "M1_pod_grasped": 66,
+            "M2_pod_placed": 199,
+            "M3_basket_grasped": 673,
+            "M4_basket_seated": 746
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "8": {
+          "milestones": {
+            "M1_pod_grasped": 71,
+            "M2_pod_placed": 572,
+            "M3_basket_grasped": 571,
+            "M4_basket_seated": 572
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": false,
+          "order_violations": [
+            "basket held only 1 frames (<25) -- dropped, not seated"
+          ],
+          "success": false
+        },
+        "9": {
+          "milestones": {
+            "M1_pod_grasped": 80,
+            "M2_pod_placed": 592,
+            "M3_basket_grasped": 853,
+            "M4_basket_seated": 855
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": false,
+          "order_violations": [
+            "basket held only 2 frames (<25) -- dropped, not seated"
+          ],
+          "success": false
+        },
+        "10": {
+          "milestones": {
+            "M1_pod_grasped": 77,
+            "M2_pod_placed": 226,
+            "M3_basket_grasped": 808,
+            "M4_basket_seated": 809
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": false,
+          "order_violations": [
+            "basket held only 1 frames (<25) -- dropped, not seated"
+          ],
+          "success": false
+        },
+        "11": {
+          "milestones": {
+            "M1_pod_grasped": 59,
+            "M2_pod_placed": 211,
+            "M3_basket_grasped": 738,
+            "M4_basket_seated": 817
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "12": {
+          "milestones": {
+            "M1_pod_grasped": 79,
+            "M2_pod_placed": 668,
+            "M3_basket_grasped": 830,
+            "M4_basket_seated": 908
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "13": {
+          "milestones": {
+            "M1_pod_grasped": 65,
+            "M2_pod_placed": 206,
+            "M3_basket_grasped": 843,
+            "M4_basket_seated": 928
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "14": {
+          "milestones": {
+            "M1_pod_grasped": 78,
+            "M2_pod_placed": 222,
+            "M3_basket_grasped": 805,
+            "M4_basket_seated": 874
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "15": {
+          "milestones": {
+            "M1_pod_grasped": 74,
+            "M2_pod_placed": 225,
+            "M3_basket_grasped": 908,
+            "M4_basket_seated": 996
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "16": {
+          "milestones": {
+            "M1_pod_grasped": 80,
+            "M2_pod_placed": 205,
+            "M3_basket_grasped": 729,
+            "M4_basket_seated": 802
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "17": {
+          "milestones": {
+            "M1_pod_grasped": 74,
+            "M2_pod_placed": 270,
+            "M3_basket_grasped": 828,
+            "M4_basket_seated": 880
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "18": {
+          "milestones": {
+            "M1_pod_grasped": 72,
+            "M2_pod_placed": 243,
+            "M3_basket_grasped": 836,
+            "M4_basket_seated": 915
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "19": {
+          "milestones": {
+            "M1_pod_grasped": 74,
+            "M2_pod_placed": 221,
+            "M3_basket_grasped": 778,
+            "M4_basket_seated": 868
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "20": {
+          "milestones": {
+            "M1_pod_grasped": 72,
+            "M2_pod_placed": 637,
+            "M3_basket_grasped": 913,
+            "M4_basket_seated": 987
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "21": {
+          "milestones": {
+            "M1_pod_grasped": 70,
+            "M2_pod_placed": 588,
+            "M3_basket_grasped": 774,
+            "M4_basket_seated": 852
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "22": {
+          "milestones": {
+            "M1_pod_grasped": 93,
+            "M2_pod_placed": 208,
+            "M3_basket_grasped": 770,
+            "M4_basket_seated": 771
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": false,
+          "order_violations": [
+            "basket held only 1 frames (<25) -- dropped, not seated"
+          ],
+          "success": false
+        },
+        "23": {
+          "milestones": {
+            "M1_pod_grasped": 67,
+            "M2_pod_placed": 638,
+            "M3_basket_grasped": 816,
+            "M4_basket_seated": 835
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": false,
+          "order_violations": [
+            "basket held only 19 frames (<25) -- dropped, not seated"
+          ],
+          "success": false
+        },
+        "24": {
+          "milestones": {
+            "M1_pod_grasped": 72,
+            "M2_pod_placed": 216,
+            "M3_basket_grasped": 760,
+            "M4_basket_seated": 853
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "25": {
+          "milestones": {
+            "M1_pod_grasped": 62,
+            "M2_pod_placed": 183,
+            "M3_basket_grasped": 688,
+            "M4_basket_seated": 758
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "26": {
+          "milestones": {
+            "M1_pod_grasped": 79,
+            "M2_pod_placed": 578,
+            "M3_basket_grasped": 738,
+            "M4_basket_seated": 802
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "27": {
+          "milestones": {
+            "M1_pod_grasped": 69,
+            "M2_pod_placed": 205,
+            "M3_basket_grasped": 758,
+            "M4_basket_seated": 828
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "28": {
+          "milestones": {
+            "M1_pod_grasped": 75,
+            "M2_pod_placed": 209,
+            "M3_basket_grasped": 832,
+            "M4_basket_seated": 900
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "29": {
+          "milestones": {
+            "M1_pod_grasped": 83,
+            "M2_pod_placed": 213,
+            "M3_basket_grasped": 716,
+            "M4_basket_seated": 792
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "30": {
+          "milestones": {
+            "M1_pod_grasped": 72,
+            "M2_pod_placed": 192,
+            "M3_basket_grasped": 752,
+            "M4_basket_seated": 853
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "31": {
+          "milestones": {
+            "M1_pod_grasped": 74,
+            "M2_pod_placed": 190,
+            "M3_basket_grasped": 749,
+            "M4_basket_seated": 824
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "32": {
+          "milestones": {
+            "M1_pod_grasped": 71,
+            "M2_pod_placed": 229,
+            "M3_basket_grasped": 796,
+            "M4_basket_seated": 878
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "33": {
+          "milestones": {
+            "M1_pod_grasped": 78,
+            "M2_pod_placed": 223,
+            "M3_basket_grasped": 747,
+            "M4_basket_seated": 811
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "34": {
+          "milestones": {
+            "M1_pod_grasped": 85,
+            "M2_pod_placed": 639,
+            "M3_basket_grasped": 793,
+            "M4_basket_seated": 876
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "35": {
+          "milestones": {
+            "M1_pod_grasped": 81,
+            "M2_pod_placed": 219,
+            "M3_basket_grasped": 784,
+            "M4_basket_seated": 787
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": false,
+          "order_violations": [
+            "basket held only 3 frames (<25) -- dropped, not seated"
+          ],
+          "success": false
+        },
+        "36": {
+          "milestones": {
+            "M1_pod_grasped": 76,
+            "M2_pod_placed": 194,
+            "M3_basket_grasped": 707,
+            "M4_basket_seated": 791
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "37": {
+          "milestones": {
+            "M1_pod_grasped": 76,
+            "M2_pod_placed": 217,
+            "M3_basket_grasped": 706,
+            "M4_basket_seated": 776
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "38": {
+          "milestones": {
+            "M1_pod_grasped": 74,
+            "M2_pod_placed": 634,
+            "M3_basket_grasped": 902,
+            "M4_basket_seated": 965
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "39": {
+          "milestones": {
+            "M1_pod_grasped": 82,
+            "M2_pod_placed": 594,
+            "M3_basket_grasped": 857,
+            "M4_basket_seated": 928
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "40": {
+          "milestones": {
+            "M1_pod_grasped": 67,
+            "M2_pod_placed": 206,
+            "M3_basket_grasped": 710,
+            "M4_basket_seated": 775
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "41": {
+          "milestones": {
+            "M1_pod_grasped": 78,
+            "M2_pod_placed": 82,
+            "M3_basket_grasped": 857,
+            "M4_basket_seated": 935
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": false,
+          "order_violations": [
+            "pod held only 4 frames (<25) -- dropped, not transported"
+          ],
+          "success": false
+        },
+        "42": {
+          "milestones": {
+            "M1_pod_grasped": 80,
+            "M2_pod_placed": 213,
+            "M3_basket_grasped": 780,
+            "M4_basket_seated": 850
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "43": {
+          "milestones": {
+            "M1_pod_grasped": 70,
+            "M2_pod_placed": 224,
+            "M3_basket_grasped": 778,
+            "M4_basket_seated": 780
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": false,
+          "order_violations": [
+            "basket held only 2 frames (<25) -- dropped, not seated"
+          ],
+          "success": false
+        },
+        "44": {
+          "milestones": {
+            "M1_pod_grasped": 71,
+            "M2_pod_placed": 221,
+            "M3_basket_grasped": 718,
+            "M4_basket_seated": 719
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": false,
+          "order_violations": [
+            "basket held only 1 frames (<25) -- dropped, not seated"
+          ],
+          "success": false
+        },
+        "45": {
+          "milestones": {
+            "M1_pod_grasped": 74,
+            "M2_pod_placed": 567,
+            "M3_basket_grasped": 727,
+            "M4_basket_seated": 788
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "46": {
+          "milestones": {
+            "M1_pod_grasped": 73,
+            "M2_pod_placed": 621,
+            "M3_basket_grasped": 798,
+            "M4_basket_seated": 867
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "47": {
+          "milestones": {
+            "M1_pod_grasped": 66,
+            "M2_pod_placed": 220,
+            "M3_basket_grasped": 778,
+            "M4_basket_seated": 859
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "48": {
+          "milestones": {
+            "M1_pod_grasped": 85,
+            "M2_pod_placed": 240,
+            "M3_basket_grasped": 824,
+            "M4_basket_seated": 882
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "49": {
+          "milestones": {
+            "M1_pod_grasped": 72,
+            "M2_pod_placed": 223,
+            "M3_basket_grasped": 739,
+            "M4_basket_seated": 814
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        }
+      },
+      "pooled_action_mae": 0.010069603940184637,
+      "checkpoint": "/data/akaush39/open_arm/checkpoints/lora_cam_left_wrist_s0/best",
+      "gripper_jitter": {
+        "left_frames_exceeding_demo_max_step": 655,
+        "left_max_step_pred": 0.5857560299436251,
+        "left_max_step_true": 0.08036977052688599,
+        "left_step_ratio_pred_over_true": 7.2882630633824315,
+        "left_direction_reversals_pred": 5797,
+        "left_direction_reversals_true": 6119,
+        "right_frames_exceeding_demo_max_step": 870,
+        "right_max_step_pred": 0.5027171957434393,
+        "right_max_step_true": 0.052549466490745544,
+        "right_step_ratio_pred_over_true": 9.566551847523943,
+        "right_direction_reversals_pred": 3791,
+        "right_direction_reversals_true": 5490
+      }
+    },
+    "full_cam_left_wrist_s0": {
+      "n_success": 44,
+      "n_episodes": 50,
+      "milestones_hit": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "per_episode": {
+        "0": {
+          "milestones": {
+            "M1_pod_grasped": 78,
+            "M2_pod_placed": 222,
+            "M3_basket_grasped": 761,
+            "M4_basket_seated": 828
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "1": {
+          "milestones": {
+            "M1_pod_grasped": 69,
+            "M2_pod_placed": 691,
+            "M3_basket_grasped": 851,
+            "M4_basket_seated": 916
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "2": {
+          "milestones": {
+            "M1_pod_grasped": 78,
+            "M2_pod_placed": 542,
+            "M3_basket_grasped": 683,
+            "M4_basket_seated": 745
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "3": {
+          "milestones": {
+            "M1_pod_grasped": 66,
+            "M2_pod_placed": 545,
+            "M3_basket_grasped": 709,
+            "M4_basket_seated": 760
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "4": {
+          "milestones": {
+            "M1_pod_grasped": 73,
+            "M2_pod_placed": 554,
+            "M3_basket_grasped": 694,
+            "M4_basket_seated": 695
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": false,
+          "order_violations": [
+            "basket held only 1 frames (<25) -- dropped, not seated"
+          ],
+          "success": false
+        },
+        "5": {
+          "milestones": {
+            "M1_pod_grasped": 66,
+            "M2_pod_placed": 210,
+            "M3_basket_grasped": 682,
+            "M4_basket_seated": 750
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "6": {
+          "milestones": {
+            "M1_pod_grasped": 69,
+            "M2_pod_placed": 233,
+            "M3_basket_grasped": 775,
+            "M4_basket_seated": 787
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": false,
+          "order_violations": [
+            "basket held only 12 frames (<25) -- dropped, not seated"
+          ],
+          "success": false
+        },
+        "7": {
+          "milestones": {
+            "M1_pod_grasped": 64,
+            "M2_pod_placed": 199,
+            "M3_basket_grasped": 669,
+            "M4_basket_seated": 748
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "8": {
+          "milestones": {
+            "M1_pod_grasped": 74,
+            "M2_pod_placed": 576,
+            "M3_basket_grasped": 709,
+            "M4_basket_seated": 710
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": false,
+          "order_violations": [
+            "basket held only 1 frames (<25) -- dropped, not seated"
+          ],
+          "success": false
+        },
+        "9": {
+          "milestones": {
+            "M1_pod_grasped": 80,
+            "M2_pod_placed": 600,
+            "M3_basket_grasped": 860,
+            "M4_basket_seated": 861
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": false,
+          "order_violations": [
+            "basket held only 1 frames (<25) -- dropped, not seated"
+          ],
+          "success": false
+        },
+        "10": {
+          "milestones": {
+            "M1_pod_grasped": 77,
+            "M2_pod_placed": 225,
+            "M3_basket_grasped": 820,
+            "M4_basket_seated": 902
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "11": {
+          "milestones": {
+            "M1_pod_grasped": 60,
+            "M2_pod_placed": 211,
+            "M3_basket_grasped": 742,
+            "M4_basket_seated": 808
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "12": {
+          "milestones": {
+            "M1_pod_grasped": 81,
+            "M2_pod_placed": 652,
+            "M3_basket_grasped": 831,
+            "M4_basket_seated": 909
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "13": {
+          "milestones": {
+            "M1_pod_grasped": 67,
+            "M2_pod_placed": 205,
+            "M3_basket_grasped": 842,
+            "M4_basket_seated": 921
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "14": {
+          "milestones": {
+            "M1_pod_grasped": 73,
+            "M2_pod_placed": 221,
+            "M3_basket_grasped": 807,
+            "M4_basket_seated": 872
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "15": {
+          "milestones": {
+            "M1_pod_grasped": 74,
+            "M2_pod_placed": 224,
+            "M3_basket_grasped": 922,
+            "M4_basket_seated": 993
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "16": {
+          "milestones": {
+            "M1_pod_grasped": 82,
+            "M2_pod_placed": 205,
+            "M3_basket_grasped": 728,
+            "M4_basket_seated": 729
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": false,
+          "order_violations": [
+            "basket held only 1 frames (<25) -- dropped, not seated"
+          ],
+          "success": false
+        },
+        "17": {
+          "milestones": {
+            "M1_pod_grasped": 73,
+            "M2_pod_placed": 267,
+            "M3_basket_grasped": 828,
+            "M4_basket_seated": 876
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "18": {
+          "milestones": {
+            "M1_pod_grasped": 70,
+            "M2_pod_placed": 243,
+            "M3_basket_grasped": 836,
+            "M4_basket_seated": 914
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "19": {
+          "milestones": {
+            "M1_pod_grasped": 74,
+            "M2_pod_placed": 222,
+            "M3_basket_grasped": 781,
+            "M4_basket_seated": 863
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "20": {
+          "milestones": {
+            "M1_pod_grasped": 75,
+            "M2_pod_placed": 634,
+            "M3_basket_grasped": 917,
+            "M4_basket_seated": 992
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "21": {
+          "milestones": {
+            "M1_pod_grasped": 69,
+            "M2_pod_placed": 592,
+            "M3_basket_grasped": 771,
+            "M4_basket_seated": 837
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "22": {
+          "milestones": {
+            "M1_pod_grasped": 94,
+            "M2_pod_placed": 207,
+            "M3_basket_grasped": 783,
+            "M4_basket_seated": 857
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "23": {
+          "milestones": {
+            "M1_pod_grasped": 66,
+            "M2_pod_placed": 642,
+            "M3_basket_grasped": 816,
+            "M4_basket_seated": 830
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": false,
+          "order_violations": [
+            "basket held only 14 frames (<25) -- dropped, not seated"
+          ],
+          "success": false
+        },
+        "24": {
+          "milestones": {
+            "M1_pod_grasped": 72,
+            "M2_pod_placed": 215,
+            "M3_basket_grasped": 764,
+            "M4_basket_seated": 852
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "25": {
+          "milestones": {
+            "M1_pod_grasped": 63,
+            "M2_pod_placed": 186,
+            "M3_basket_grasped": 684,
+            "M4_basket_seated": 777
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "26": {
+          "milestones": {
+            "M1_pod_grasped": 82,
+            "M2_pod_placed": 580,
+            "M3_basket_grasped": 745,
+            "M4_basket_seated": 802
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "27": {
+          "milestones": {
+            "M1_pod_grasped": 68,
+            "M2_pod_placed": 204,
+            "M3_basket_grasped": 759,
+            "M4_basket_seated": 822
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "28": {
+          "milestones": {
+            "M1_pod_grasped": 74,
+            "M2_pod_placed": 209,
+            "M3_basket_grasped": 835,
+            "M4_basket_seated": 905
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "29": {
+          "milestones": {
+            "M1_pod_grasped": 84,
+            "M2_pod_placed": 211,
+            "M3_basket_grasped": 720,
+            "M4_basket_seated": 800
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "30": {
+          "milestones": {
+            "M1_pod_grasped": 74,
+            "M2_pod_placed": 197,
+            "M3_basket_grasped": 755,
+            "M4_basket_seated": 852
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "31": {
+          "milestones": {
+            "M1_pod_grasped": 74,
+            "M2_pod_placed": 191,
+            "M3_basket_grasped": 760,
+            "M4_basket_seated": 827
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "32": {
+          "milestones": {
+            "M1_pod_grasped": 71,
+            "M2_pod_placed": 229,
+            "M3_basket_grasped": 802,
+            "M4_basket_seated": 880
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "33": {
+          "milestones": {
+            "M1_pod_grasped": 78,
+            "M2_pod_placed": 222,
+            "M3_basket_grasped": 743,
+            "M4_basket_seated": 814
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "34": {
+          "milestones": {
+            "M1_pod_grasped": 84,
+            "M2_pod_placed": 640,
+            "M3_basket_grasped": 794,
+            "M4_basket_seated": 870
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "35": {
+          "milestones": {
+            "M1_pod_grasped": 81,
+            "M2_pod_placed": 215,
+            "M3_basket_grasped": 793,
+            "M4_basket_seated": 857
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "36": {
+          "milestones": {
+            "M1_pod_grasped": 76,
+            "M2_pod_placed": 193,
+            "M3_basket_grasped": 711,
+            "M4_basket_seated": 788
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "37": {
+          "milestones": {
+            "M1_pod_grasped": 78,
+            "M2_pod_placed": 215,
+            "M3_basket_grasped": 707,
+            "M4_basket_seated": 734
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "38": {
+          "milestones": {
+            "M1_pod_grasped": 74,
+            "M2_pod_placed": 629,
+            "M3_basket_grasped": 902,
+            "M4_basket_seated": 963
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "39": {
+          "milestones": {
+            "M1_pod_grasped": 81,
+            "M2_pod_placed": 594,
+            "M3_basket_grasped": 857,
+            "M4_basket_seated": 928
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "40": {
+          "milestones": {
+            "M1_pod_grasped": 69,
+            "M2_pod_placed": 206,
+            "M3_basket_grasped": 708,
+            "M4_basket_seated": 774
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "41": {
+          "milestones": {
+            "M1_pod_grasped": 82,
+            "M2_pod_placed": 233,
+            "M3_basket_grasped": 860,
+            "M4_basket_seated": 933
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "42": {
+          "milestones": {
+            "M1_pod_grasped": 78,
+            "M2_pod_placed": 213,
+            "M3_basket_grasped": 782,
+            "M4_basket_seated": 848
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "43": {
+          "milestones": {
+            "M1_pod_grasped": 70,
+            "M2_pod_placed": 225,
+            "M3_basket_grasped": 781,
+            "M4_basket_seated": 850
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "44": {
+          "milestones": {
+            "M1_pod_grasped": 73,
+            "M2_pod_placed": 221,
+            "M3_basket_grasped": 727,
+            "M4_basket_seated": 830
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "45": {
+          "milestones": {
+            "M1_pod_grasped": 73,
+            "M2_pod_placed": 567,
+            "M3_basket_grasped": 728,
+            "M4_basket_seated": 788
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "46": {
+          "milestones": {
+            "M1_pod_grasped": 70,
+            "M2_pod_placed": 621,
+            "M3_basket_grasped": 794,
+            "M4_basket_seated": 863
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "47": {
+          "milestones": {
+            "M1_pod_grasped": 67,
+            "M2_pod_placed": 223,
+            "M3_basket_grasped": 780,
+            "M4_basket_seated": 864
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "48": {
+          "milestones": {
+            "M1_pod_grasped": 85,
+            "M2_pod_placed": 642,
+            "M3_basket_grasped": 823,
+            "M4_basket_seated": 882
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        },
+        "49": {
+          "milestones": {
+            "M1_pod_grasped": 70,
+            "M2_pod_placed": 223,
+            "M3_basket_grasped": 740,
+            "M4_basket_seated": 807
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": true,
+          "order_violations": [],
+          "success": true
+        }
+      },
+      "pooled_action_mae": 0.00919838618528541,
+      "checkpoint": "/data/akaush39/open_arm/checkpoints/full_cam_left_wrist_s0/best",
+      "gripper_jitter": {
+        "left_frames_exceeding_demo_max_step": 603,
+        "left_max_step_pred": 0.5857560299436251,
+        "left_max_step_true": 0.08036977052688599,
+        "left_step_ratio_pred_over_true": 7.2882630633824315,
+        "left_direction_reversals_pred": 5536,
+        "left_direction_reversals_true": 6119,
+        "right_frames_exceeding_demo_max_step": 969,
+        "right_max_step_pred": 0.5249613194489012,
+        "right_max_step_true": 0.052549466490745544,
+        "right_step_ratio_pred_over_true": 9.989850601839162,
+        "right_direction_reversals_pred": 4114,
+        "right_direction_reversals_true": 5490
+      }
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "lerobot/aloha_static_coffee": {
+    "repo": "lerobot/aloha_static_coffee",
+    "codebase_version": "v3.0",
+    "total_episodes": 50,
+    "total_frames": 55000,
+    "fps": 50,
+    "cameras": [
+      "observation.images.cam_high",
+      "observation.images.cam_left_wrist",
+      "observation.images.cam_low",
+      "observation.images.cam_right_wrist"
+    ],
+    "state_dim": [
+      14
+    ],
+    "action_dim": [
+      14
+    ]
+  },
+  "lerobot/aloha_sim_insertion_human": {
+    "repo": "lerobot/aloha_sim_insertion_human",
+    "codebase_version": "v3.0",
+    "total_episodes": 50,
+    "total_frames": 25000,
+    "fps": 50,
+    "cameras": [
+      "observation.images.top"
+    ],
+    "state_dim": [
+      14
+    ],
+    "action_dim": [
+      14
+    ]
+  }
+}

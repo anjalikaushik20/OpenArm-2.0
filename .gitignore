@@ -1,0 +1,104 @@
+# ---------------------------------------------------------------------------
+# Python bytecode and tooling caches
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*.egg-info/
+build/
+dist/
+
+# ---------------------------------------------------------------------------
+# Virtual environments
+# ---------------------------------------------------------------------------
+.venv/
+venv/
+env/
+.python-version
+
+# ---------------------------------------------------------------------------
+# Model / dataset caches
+#
+# The real ones live OUTSIDE this repo, at /data/akaush39/open_arm/:
+#
+#   hf_cache/      16 GB   HuggingFace hub cache (OpenVLA-7B weights + processor)
+#   checkpoints/  101 GB   LoRA and full fine-tune checkpoints (best / final / step_*)
+#   curated/      632 MB   Task 3 output datasets (audit_only / conservative / aggressive)
+#   logs/                  training and evaluation stdout
+#
+# Scripts point there via HF_HUB_CACHE and explicit output roots, so none of it
+# should ever appear here. The patterns below are defensive: a clone that runs
+# without those env vars set will otherwise write multi-GB caches into the repo.
+# ---------------------------------------------------------------------------
+.cache/
+hf_cache/
+huggingface/
+.huggingface/
+transformers_cache/
+torch_cache/
+.torch/
+checkpoints/
+curated/
+logs/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*push_to_hub.sh
+
+# Experiment trackers
+wandb/
+mlruns/
+lightning_logs/
+runs/
+tensorboard/
+
+# ---------------------------------------------------------------------------
+# Large derived artifacts inside reports/
+#
+# reports/ is otherwise TRACKED on purpose — the .json results, .csv tables and
+# figs/*.png are the evidence the READMEs cite, and they total only ~4 MB.
+# Only the bulky regenerable binaries are excluded:
+#
+#   *.parquet   3.1 MB  per-frame audit score tables    (Task 1, steps 6-7)
+#   *.npy       5.3 MB  predicted action sequences      (Task 5, evaluate_milestones.py)
+#
+# Both are reproduced by re-running the step that wrote them.
+# ---------------------------------------------------------------------------
+*.parquet
+*.npy
+
+# Video dumps, if a step is ever run with frame export enabled
+*.mp4
+*.avi
+
+# ---------------------------------------------------------------------------
+# Editor and OS
+# ---------------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ---------------------------------------------------------------------------
+# Local overrides and scratch
+# ---------------------------------------------------------------------------
+.env
+*.local.yaml
+scratch/
+tmp/
+
+# ---------------------------------------------------------------------------
+# Contains a live Hugging Face token (see the header of the file itself).
+# ---------------------------------------------------------------------------
+push_to_hub.sh
+**/push_to_hub.sh

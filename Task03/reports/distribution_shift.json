@@ -1,0 +1,130 @@
+{
+  "frames": {
+    "audit_only": 55000,
+    "conservative": 43837,
+    "aggressive": 22639
+  },
+  "ks_statistics_per_dim": {
+    "conservative": {
+      "left_waist": {
+        "ks_statistic": 0.060475949955102304,
+        "p_value": 5.346353377705831e-78
+      },
+      "left_shoulder": {
+        "ks_statistic": 0.11065983695798698,
+        "p_value": 1.2484429778336158e-260
+      },
+      "left_elbow": {
+        "ks_statistic": 0.11089718440420815,
+        "p_value": 9.461524486546026e-262
+      },
+      "left_forearm_roll": {
+        "ks_statistic": 0.09039947242574248,
+        "p_value": 6.42549934250043e-174
+      },
+      "left_wrist_angle": {
+        "ks_statistic": 0.0399884178371529,
+        "p_value": 2.488628482265607e-34
+      },
+      "left_wrist_rotate": {
+        "ks_statistic": 0.11910798142706353,
+        "p_value": 5.261672019554363e-302
+      },
+      "left_gripper": {
+        "ks_statistic": 0.031119515892552407,
+        "p_value": 5.867658321055907e-21
+      },
+      "right_waist": {
+        "ks_statistic": 0.09051197431808333,
+        "p_value": 2.371675692426975e-174
+      },
+      "right_shoulder": {
+        "ks_statistic": 0.04653612079459657,
+        "p_value": 2.399516591007786e-46
+      },
+      "right_elbow": {
+        "ks_statistic": 0.05237656649530181,
+        "p_value": 1.3328147020491146e-58
+      },
+      "right_forearm_roll": {
+        "ks_statistic": 0.06995198742448783,
+        "p_value": 3.0765890551132624e-104
+      },
+      "right_wrist_angle": {
+        "ks_statistic": 0.08757218580402193,
+        "p_value": 3.2203023604603835e-163
+      },
+      "right_wrist_rotate": {
+        "ks_statistic": 0.15655345235552365,
+        "p_value": 0.0
+      },
+      "right_gripper": {
+        "ks_statistic": 0.09911275696951727,
+        "p_value": 4.752962983691522e-209
+      }
+    },
+    "aggressive": {
+      "left_waist": {
+        "ks_statistic": 0.0791278027860209,
+        "p_value": 8.633510263234613e-88
+      },
+      "left_shoulder": {
+        "ks_statistic": 0.09536627139811032,
+        "p_value": 2.110383639315155e-127
+      },
+      "left_elbow": {
+        "ks_statistic": 0.12809532464090534,
+        "p_value": 7.077391063131985e-230
+      },
+      "left_forearm_roll": {
+        "ks_statistic": 0.07481179059466964,
+        "p_value": 1.6491875676378664e-78
+      },
+      "left_wrist_angle": {
+        "ks_statistic": 0.10280330001726706,
+        "p_value": 5.0290379629621816e-148
+      },
+      "left_wrist_rotate": {
+        "ks_statistic": 0.12519385694035634,
+        "p_value": 1.4525705430594096e-219
+      },
+      "left_gripper": {
+        "ks_statistic": 0.08078694047681195,
+        "p_value": 1.6949967879815564e-91
+      },
+      "right_waist": {
+        "ks_statistic": 0.11330521826775197,
+        "p_value": 8.260027743250247e-180
+      },
+      "right_shoulder": {
+        "ks_statistic": 0.042847936585698854,
+        "p_value": 5.046784375181412e-26
+      },
+      "right_elbow": {
+        "ks_statistic": 0.06715698492946606,
+        "p_value": 2.4673368927920277e-63
+      },
+      "right_forearm_roll": {
+        "ks_statistic": 0.11977114071051964,
+        "p_value": 6.212398399501184e-201
+      },
+      "right_wrist_angle": {
+        "ks_statistic": 0.11494138192740605,
+        "p_value": 4.8288103484144216e-185
+      },
+      "right_wrist_rotate": {
+        "ks_statistic": 0.16631821032891747,
+        "p_value": 0.0
+      },
+      "right_gripper": {
+        "ks_statistic": 0.11587543780041687,
+        "p_value": 4.595106662752273e-188
+      }
+    }
+  },
+  "mean_ks_statistic": {
+    "conservative": 0.08323310021866723,
+    "aggressive": 0.10188582838602274
+  },
+  "interpretation": "conservative's shift is NOT negligible and should not be reported as such: trimming post-completion content removes ~20% of frames, and that content is real robot motion (the reset-to-home sweep) with real action values, so removing it genuinely removes a mode from the action distribution. That is the INTENDED effect -- a policy should not learn 'after releasing, execute a large sweep back to home' as part of the task -- but it is a deliberate, reported distribution change, not a free lunch. aggressive shifts further still: on top of the same trim it drops the blurriest-quartile episodes, and blur correlates with joint speed at r=-0.367 (Task 1), so it additionally biases against fast-motion episodes. The gap between the two is the cost attributable to blur-filtering specifically."
+}

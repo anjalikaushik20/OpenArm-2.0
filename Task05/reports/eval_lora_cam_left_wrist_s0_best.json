@@ -1,0 +1,57 @@
+{
+  "checkpoint": "/data/akaush39/open_arm/checkpoints/lora_cam_left_wrist_s0/best",
+  "camera": "cam_left_wrist",
+  "val_episodes": [
+    8,
+    9
+  ],
+  "n_val_frames_scored": 240,
+  "model": {
+    "pooled_mae": 0.05219181831087437,
+    "arm_joints_mae": 0.05450338376691585,
+    "gripper_mae": 0.038322425574625486,
+    "per_joint_mae": {
+      "left_waist": 0.034043044264588485,
+      "left_shoulder": 0.07957698511397444,
+      "left_elbow": 0.06755411569394318,
+      "left_forearm_roll": 0.07227256006204173,
+      "left_wrist_angle": 0.043126668622814265,
+      "left_wrist_rotate": 0.04626460318866391,
+      "left_gripper": 0.048386454194287463,
+      "right_waist": 0.05149837053736387,
+      "right_shoulder": 0.06521486480704362,
+      "right_elbow": 0.04255826760156482,
+      "right_forearm_roll": 0.03713577103614654,
+      "right_wrist_angle": 0.0684261473335761,
+      "right_wrist_rotate": 0.04636920694126922,
+      "right_gripper": 0.028258396954963506
+    }
+  },
+  "baselines": {
+    "quantisation_floor": 0.0010867459606708574,
+    "predict_train_mean": 0.21067330271391113,
+    "predict_previous_frame": 0.0019808154060846337,
+    "predict_previous_frame_per_joint": {
+      "left_waist": 0.00042559382005211664,
+      "left_shoulder": 0.002535131546820792,
+      "left_elbow": 0.0020894314147682546,
+      "left_forearm_roll": 0.0014518781352517612,
+      "left_wrist_angle": 0.0025217273094040784,
+      "left_wrist_rotate": 0.002038326033542125,
+      "left_gripper": 0.002179501919001585,
+      "right_waist": 0.001972979148910882,
+      "right_shoulder": 0.0036133584235288744,
+      "right_elbow": 0.0029364298563196254,
+      "right_forearm_roll": 0.0007456271334539576,
+      "right_wrist_angle": 0.0029556982835692697,
+      "right_wrist_rotate": 0.0012114343915876269,
+      "right_gripper": 0.0010542982689739251
+    }
+  },
+  "ratios": {
+    "vs_quantisation_floor": 48.025776216049536,
+    "vs_predict_previous_frame": 26.34865326196094,
+    "vs_predict_train_mean": 0.24773816918676925
+  },
+  "interpretation": "A pooled action MAE is uninterpretable without these baselines. The decisive one is predict-previous-frame: at 50 fps consecutive actions barely differ, so temporal persistence is a very strong predictor. A policy that does not beat it has not demonstrated it learned control from vision -- it has demonstrated that the metric is easy."
+}

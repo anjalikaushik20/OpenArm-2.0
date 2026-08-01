@@ -1,0 +1,2596 @@
+{
+  "config": {
+    "dataset": {
+      "repo_id": "lerobot/aloha_static_coffee",
+      "out": "/data/akaush39/open_arm/curated/coffee_aggressive"
+    },
+    "transforms": [
+      {
+        "name": "lag_correct",
+        "shift_frames": -5
+      },
+      {
+        "name": "dwell_trim",
+        "source": "completion_frame",
+        "fallback": "gripper_release_knee",
+        "pad_frames": 25
+      },
+      {
+        "name": "gripper_hysteresis",
+        "band": 0.15
+      }
+    ],
+    "gates": [
+      {
+        "name": "no_nan"
+      },
+      {
+        "name": "timestamp_gaps",
+        "tolerance_s": 0.03
+      },
+      {
+        "name": "blur_frac_gate",
+        "cam": "cam_left_wrist",
+        "blur_frac_threshold": 0.1152
+      },
+      {
+        "name": "min_length",
+        "frames": 300
+      }
+    ],
+    "annotations": [
+      {
+        "name": "video_quality",
+        "cameras": [
+          "cam_left_wrist"
+        ],
+        "blur_pct": 10
+      },
+      {
+        "name": "torque_review"
+      },
+      {
+        "name": "structural_outlier",
+        "z_threshold": 3.5
+      }
+    ],
+    "smoothing": {
+      "enabled": false
+    }
+  },
+  "fps": 50,
+  "episodes": {
+    "0": {
+      "episode_index": 0,
+      "transforms": {
+        "lag_correct": {
+          "frames_lost_to_lag": 5
+        },
+        "dwell_trim": {
+          "boundary_frame": 828,
+          "boundary_source": "labeled",
+          "cut_at_frame": 853,
+          "frames_trimmed": 242
+        },
+        "gripper_hysteresis": {
+          "gripper_frames_decluttered": 0
+        }
+      },
+      "gates": {
+        "no_nan": {
+          "nan_or_inf_found": false
+        },
+        "timestamp_gaps": {
+          "n_gaps": 0,
+          "non_monotonic": false
+        },
+        "blur_frac_gate": {
+          "blur_frac": 0.12778429073856976,
+          "threshold": 0.1152
+        },
+        "min_length": {
+          "length": 853,
+          "threshold": 300
+        }
+      },
+      "annotations": {},
+      "kept": false,
+      "dropped_by": "blur_frac_gate",
+      "n_frames_in": 1100,
+      "n_frames_out": 0
+    },
+    "1": {
+      "episode_index": 1,
+      "transforms": {
+        "lag_correct": {
+          "frames_lost_to_lag": 5
+        },
+        "dwell_trim": {
+          "boundary_frame": 916,
+          "boundary_source": "gripper_release_knee",
+          "cut_at_frame": 941,
+          "frames_trimmed": 154
+        },
+        "gripper_hysteresis": {
+          "gripper_frames_decluttered": 0
+        }
+      },
+      "gates": {
+        "no_nan": {
+          "nan_or_inf_found": false
+        },
+        "timestamp_gaps": {
+          "n_gaps": 0,
+          "non_monotonic": false
+        },
+        "blur_frac_gate": {
+          "blur_frac": 0.09139213602550478,
+          "threshold": 0.1152
+        },
+        "min_length": {
+          "length": 941,
+          "threshold": 300
+        }
+      },
+      "annotations": {
+        "video_quality": {
+          "cam_left_wrist": {
+            "blur_p10_threshold": 19.75985568791284,
+            "mean_blur_weight": 0.9705415799871848,
+            "frac_flicker_candidate": 0.1381509032943677,
+            "frac_overexposed": 0.0
+          }
+        },
+        "torque_review": {
+          "candidate_failure_frames": 12
+        },
+        "structural_outlier": {
+          "available": true,
+          "structural_z": 1.6429903115455524,
+          "dominant_feature": "r_retreat_dur",
+          "feature_value": 179.0,
+          "population_median": 226.5,
+          "flagged": false,
+          "z_threshold": 3.5
+        }
+      },
+      "kept": true,
+      "dropped_by": null,
+      "n_frames_in": 1100,
+      "n_frames_out": 941
+    },
+    "2": {
+      "episode_index": 2,
+      "transforms": {
+        "lag_correct": {
+          "frames_lost_to_lag": 5
+        },
+        "dwell_trim": {
+          "boundary_frame": 747,
+          "boundary_source": "gripper_release_knee",
+          "cut_at_frame": 772,
+          "frames_trimmed": 323
+        },
+        "gripper_hysteresis": {
+          "gripper_frames_decluttered": 0
+        }
+      },
+      "gates": {
+        "no_nan": {
+          "nan_or_inf_found": false
+        },
+        "timestamp_gaps": {
+          "n_gaps": 0,
+          "non_monotonic": false
+        },
+        "blur_frac_gate": {
+          "blur_frac": 0.08549222797927461,
+          "threshold": 0.1152
+        },
+        "min_length": {
+          "length": 772,
+          "threshold": 300
+        }
+      },
+      "annotations": {
+        "video_quality": {
+          "cam_left_wrist": {
+            "blur_p10_threshold": 19.75985568791284,
+            "mean_blur_weight": 0.9790119262155739,
+            "frac_flicker_candidate": 0.12694300518134716,
+            "frac_overexposed": 0.0
+          }
+        },
+        "torque_review": {
+          "candidate_failure_frames": 11
+        },
+        "structural_outlier": {
+          "available": true,
+          "structural_z": 2.3693649755972706,
+          "dominant_feature": "r_retreat_dur",
+          "feature_value": 295.0,
+          "population_median": 226.5,
+          "flagged": false,
+          "z_threshold": 3.5
+        }
+      },
+      "kept": true,
+      "dropped_by": null,
+      "n_frames_in": 1100,
+      "n_frames_out": 772
+    },
+    "3": {
+      "episode_index": 3,
+      "transforms": {
+        "lag_correct": {
+          "frames_lost_to_lag": 5
+        },
+        "dwell_trim": {
+          "boundary_frame": 766,
+          "boundary_source": "gripper_release_knee",
+          "cut_at_frame": 791,
+          "frames_trimmed": 304
+        },
+        "gripper_hysteresis": {
+          "gripper_frames_decluttered": 0
+        }
+      },
+      "gates": {
+        "no_nan": {
+          "nan_or_inf_found": false
+        },
+        "timestamp_gaps": {
+          "n_gaps": 0,
+          "non_monotonic": false
+        },
+        "blur_frac_gate": {
+          "blur_frac": 0.10998735777496839,
+          "threshold": 0.1152
+        },
+        "min_length": {
+          "length": 791,
+          "threshold": 300
+        }
+      },
+      "annotations": {
+        "video_quality": {
+          "cam_left_wrist": {
+            "blur_p10_threshold": 19.75985568791284,
+            "mean_blur_weight": 0.9731513294751515,
+            "frac_flicker_candidate": 0.13147914032869784,
+            "frac_overexposed": 0.0
+          }
+        },
+        "torque_review": {
+          "candidate_failure_frames": 3
+        },
+        "structural_outlier": {
+          "available": true,
+          "structural_z": 1.7344048100826734,
+          "dominant_feature": "n_torque",
+          "feature_value": 3.0,
+          "population_median": 12.0,
+          "flagged": false,
+          "z_threshold": 3.5
+        }
+      },
+      "kept": true,
+      "dropped_by": null,
+      "n_frames_in": 1100,
+      "n_frames_out": 791
+    },
+    "4": {
+      "episode_index": 4,
+      "transforms": {
+        "lag_correct": {
+          "frames_lost_to_lag": 5
+        },
+        "dwell_trim": {
+          "boundary_frame": 757,
+          "boundary_source": "gripper_release_knee",
+          "cut_at_frame": 782,
+          "frames_trimmed": 313
+        },
+        "gripper_hysteresis": {
+          "gripper_frames_decluttered": 0
+        }
+      },
+      "gates": {
+        "no_nan": {
+          "nan_or_inf_found": false
+        },
+        "timestamp_gaps": {
+          "n_gaps": 0,
+          "non_monotonic": false
+        },
+        "blur_frac_gate": {
+          "blur_frac": 0.09974424552429667,
+          "threshold": 0.1152
+        },
+        "min_length": {
+          "length": 782,
+          "threshold": 300
+        }
+      },
+      "annotations": {
+        "video_quality": {
+          "cam_left_wrist": {
+            "blur_p10_threshold": 19.75985568791284,
+            "mean_blur_weight": 0.9748509365685952,
+            "frac_flicker_candidate": 0.12020460358056266,
+            "frac_overexposed": 0.0
+          }
+        },
+        "torque_review": {
+          "candidate_failure_frames": 14
+        },
+        "structural_outlier": {
+          "available": true,
+          "structural_z": 1.2290720506017956,
+          "dominant_feature": "r_grasp_start",
+          "feature_value": 695.0,
+          "population_median": 777.0,
+          "flagged": false,
+          "z_threshold": 3.5
+        }
+      },
+      "kept": true,
+      "dropped_by": null,
+      "n_frames_in": 1100,
+      "n_frames_out": 782
+    },
+    "5": {
+      "episode_index": 5,
+      "transforms": {
+        "lag_correct": {
+          "frames_lost_to_lag": 5
+        },
+        "dwell_trim": {
+          "boundary_frame": 746,
+          "boundary_source": "gripper_release_knee",
+          "cut_at_frame": 771,
+          "frames_trimmed": 324
+        },
+        "gripper_hysteresis": {
+          "gripper_frames_decluttered": 0
+        }
+      },
+      "gates": {
+        "no_nan": {
+          "nan_or_inf_found": false
+        },
+        "timestamp_gaps": {
+          "n_gaps": 0,
+          "non_monotonic": false
+        },
+        "blur_frac_gate": {
+          "blur_frac": 0.16342412451361868,
+          "threshold": 0.1152
+        },
+        "min_length": {
+          "length": 771,
+          "threshold": 300
+        }
+      },
+      "annotations": {},
+      "kept": false,
+      "dropped_by": "blur_frac_gate",
+      "n_frames_in": 1100,
+      "n_frames_out": 0
+    },
+    "6": {
+      "episode_index": 6,
+      "transforms": {
+        "lag_correct": {
+          "frames_lost_to_lag": 5
+        },
+        "dwell_trim": {
+          "boundary_frame": 882,
+          "boundary_source": "gripper_release_knee",
+          "cut_at_frame": 907,
+          "frames_trimmed": 188
+        },
+        "gripper_hysteresis": {
+          "gripper_frames_decluttered": 0
+        }
+      },
+      "gates": {
+        "no_nan": {
+          "nan_or_inf_found": false
+        },
+        "timestamp_gaps": {
+          "n_gaps": 0,
+          "non_monotonic": false
+        },
+        "blur_frac_gate": {
+          "blur_frac": 0.11025358324145534,
+          "threshold": 0.1152
+        },
+        "min_length": {
+          "length": 907,
+          "threshold": 300
+        }
+      },
+      "annotations": {
+        "video_quality": {
+          "cam_left_wrist": {
+            "blur_p10_threshold": 19.75985568791284,
+            "mean_blur_weight": 0.9777456439886374,
+            "frac_flicker_candidate": 0.1113561190738699,
+            "frac_overexposed": 0.0
+          }
+        },
+        "torque_review": {
+          "candidate_failure_frames": 11
+        },
+        "structural_outlier": {
+          "available": true,
+          "structural_z": 3.822114303700706,
+          "dominant_feature": "r_transport_dur",
+          "feature_value": 91.0,
+          "population_median": 57.0,
+          "flagged": true,
+          "z_threshold": 3.5
+        }
+      },
+      "kept": true,
+      "dropped_by": null,
+      "n_frames_in": 1100,
+      "n_frames_out": 907
+    },
+    "7": {
+      "episode_index": 7,
+      "transforms": {
+        "lag_correct": {
+          "frames_lost_to_lag": 5
+        },
+        "dwell_trim": {
+          "boundary_frame": 748,
+          "boundary_source": "gripper_release_knee",
+          "cut_at_frame": 773,
+          "frames_trimmed": 322
+        },
+        "gripper_hysteresis": {
+          "gripper_frames_decluttered": 0
+        }
+      },
+      "gates": {
+        "no_nan": {
+          "nan_or_inf_found": false
+        },
+        "timestamp_gaps": {
+          "n_gaps": 0,
+          "non_monotonic": false
+        },
+        "blur_frac_gate": {
+          "blur_frac": 0.1371280724450194,
+          "threshold": 0.1152
+        },
+        "min_length": {
+          "length": 773,
+          "threshold": 300
+        }
+      },
+      "annotations": {},
+      "kept": false,
+      "dropped_by": "blur_frac_gate",
+      "n_frames_in": 1100,
+      "n_frames_out": 0
+    },
+    "8": {
+      "episode_index": 8,
+      "transforms": {
+        "lag_correct": {
+          "frames_lost_to_lag": 5
+        },
+        "dwell_trim": {
+          "boundary_frame": 813,
+          "boundary_source": "gripper_release_knee",
+          "cut_at_frame": 838,
+          "frames_trimmed": 257
+        },
+        "gripper_hysteresis": {
+          "gripper_frames_decluttered": 0
+        }
+      },
+      "gates": {
+        "no_nan": {
+          "nan_or_inf_found": false
+        },
+        "timestamp_gaps": {
+          "n_gaps": 0,
+          "non_monotonic": false
+        },
+        "blur_frac_gate": {
+          "blur_frac": 0.09904534606205251,
+          "threshold": 0.1152
+        },
+        "min_length": {
+          "length": 838,
+          "threshold": 300
+        }
+      },
+      "annotations": {
+        "video_quality": {
+          "cam_left_wrist": {
+            "blur_p10_threshold": 19.75985568791284,
+            "mean_blur_weight": 0.9742150088400021,
+            "frac_flicker_candidate": 0.11575178997613365,
+            "frac_overexposed": 0.0
+          }
+        },
+        "torque_review": {
+          "candidate_failure_frames": 11
+        },
+        "structural_outlier": {
+          "available": true,
+          "structural_z": 1.3489815189531904,
+          "dominant_feature": "n_torque",
+          "feature_value": 19.0,
+          "population_median": 12.0,
+          "flagged": false,
+          "z_threshold": 3.5
+        }
+      },
+      "kept": true,
+      "dropped_by": null,
+      "n_frames_in": 1100,
+      "n_frames_out": 838
+    },
+    "9": {
+      "episode_index": 9,
+      "transforms": {
+        "lag_correct": {
+          "frames_lost_to_lag": 5
+        },
+        "dwell_trim": {
+          "boundary_frame": 968,
+          "boundary_source": "gripper_release_knee",
+          "cut_at_frame": 993,
+          "frames_trimmed": 102
+        },
+        "gripper_hysteresis": {
+          "gripper_frames_decluttered": 0
+        }
+      },
+      "gates": {
+        "no_nan": {
+          "nan_or_inf_found": false
+        },
+        "timestamp_gaps": {
+          "n_gaps": 0,
+          "non_monotonic": false
+        },
+        "blur_frac_gate": {
+          "blur_frac": 0.10372608257804633,
+          "threshold": 0.1152
+        },
+        "min_length": {
+          "length": 993,
+          "threshold": 300
+        }
+      },
+      "annotations": {
+        "video_quality": {
+          "cam_left_wrist": {
+            "blur_p10_threshold": 19.75985568791284,
+            "mean_blur_weight": 0.9796289736954208,
+            "frac_flicker_candidate": 0.12386706948640483,
+            "frac_overexposed": 0.0
+          }
+        },
+        "torque_review": {
+          "candidate_failure_frames": 11
+        },
+        "structural_outlier": {
+          "available": true,
+          "structural_z": 4.046944556859571,
+          "dominant_feature": "r_transport_dur",
+          "feature_value": 93.0,
+          "population_median": 57.0,
+          "flagged": true,
+          "z_threshold": 3.5
+        }
+      },
+      "kept": true,
+      "dropped_by": null,
+      "n_frames_in": 1100,
+      "n_frames_out": 993
+    },
+    "10": {
+      "episode_index": 10,
+      "transforms": {
+        "lag_correct": {
+          "frames_lost_to_lag": 5
+        },
+        "dwell_trim": {
+          "boundary_frame": 904,
+          "boundary_source": "labeled",
+          "cut_at_frame": 929,
+          "frames_trimmed": 166
+        },
+        "gripper_hysteresis": {
+          "gripper_frames_decluttered": 0
+        }
+      },
+      "gates": {
+        "no_nan": {
+          "nan_or_inf_found": false
+        },
+        "timestamp_gaps": {
+          "n_gaps": 0,
+          "non_monotonic": false
+        },
+        "blur_frac_gate": {
+          "blur_frac": 0.1377825618945102,
+          "threshold": 0.1152
+        },
+        "min_length": {
+          "length": 929,
+          "threshold": 300
+        }
+      },
+      "annotations": {},
+      "kept": false,
+      "dropped_by": "blur_frac_gate",
+      "n_frames_in": 1100,
+      "n_frames_out": 0
+    },
+    "11": {
+      "episode_index": 11,
+      "transforms": {
+        "lag_correct": {
+          "frames_lost_to_lag": 5
+        },
+        "dwell_trim": {
+          "boundary_frame": 809,
+          "boundary_source": "gripper_release_knee",
+          "cut_at_frame": 834,
+          "frames_trimmed": 261
+        },
+        "gripper_hysteresis": {
+          "gripper_frames_decluttered": 0
+        }
+      },
+      "gates": {
+        "no_nan": {
+          "nan_or_inf_found": false
+        },
+        "timestamp_gaps": {
+          "n_gaps": 0,
+          "non_monotonic": false
+        },
+        "blur_frac_gate": {
+          "blur_frac": 0.10431654676258993,
+          "threshold": 0.1152
+        },
+        "min_length": {
+          "length": 834,
+          "threshold": 300
+        }
+      },
+      "annotations": {
+        "video_quality": {
+          "cam_left_wrist": {
+            "blur_p10_threshold": 19.75985568791284,
+            "mean_blur_weight": 0.9772694162296226,
+            "frac_flicker_candidate": 0.12470023980815348,
+            "frac_overexposed": 0.0
+          }
+        },
+        "torque_review": {
+          "candidate_failure_frames": 10
+        },
+        "structural_outlier": {
+          "available": true,
+          "structural_z": 2.023472278429786,
+          "dominant_feature": "l_grasp_start",
+          "feature_value": 58.0,
+          "population_median": 71.5,
+          "flagged": false,
+          "z_threshold": 3.5
+        }
+      },
+      "kept": true,
+      "dropped_by": null,
+      "n_frames_in": 1100,
+      "n_frames_out": 834
+    },
+    "12": {
+      "episode_index": 12,
+      "transforms": {
+        "lag_correct": {
+          "frames_lost_to_lag": 5
+        },
+        "dwell_trim": {
+          "boundary_frame": 908,
+          "boundary_source": "gripper_release_knee",
+          "cut_at_frame": 933,
+          "frames_trimmed": 162
+        },
+        "gripper_hysteresis": {
+          "gripper_frames_decluttered": 0
+        }
+      },
+      "gates": {
+        "no_nan": {
+          "nan_or_inf_found": false
+        },
+        "timestamp_gaps": {
+          "n_gaps": 0,
+          "non_monotonic": false
+        },
+        "blur_frac_gate": {
+          "blur_frac": 0.07502679528403002,
+          "threshold": 0.1152
+        },
+        "min_length": {
+          "length": 933,
+          "threshold": 300
+        }
+      },
+      "annotations": {
+        "video_quality": {
+          "cam_left_wrist": {
+            "blur_p10_threshold": 19.75985568791284,
+            "mean_blur_weight": 0.9787201468894884,
+            "frac_flicker_candidate": 0.15434083601286175,
+            "frac_overexposed": 0.0
+          }
+        },
+        "torque_review": {
+          "candidate_failure_frames": 17
+        },
+        "structural_outlier": {
+          "available": true,
+          "structural_z": 1.3662761538115646,
+          "dominant_feature": "r_retreat_dur",
+          "feature_value": 187.0,
+          "population_median": 226.5,
+          "flagged": false,
+          "z_threshold": 3.5
+        }
+      },
+      "kept": true,
+      "dropped_by": null,
+      "n_frames_in": 1100,
+      "n_frames_out": 933
+    },
+    "13": {
+      "episode_index": 13,
+      "transforms": {
+        "lag_correct": {
+          "frames_lost_to_lag": 5
+        },
+        "dwell_trim": {
+          "boundary_frame": 923,
+          "boundary_source": "gripper_release_knee",
+          "cut_at_frame": 948,
+          "frames_trimmed": 147
+        },
+        "gripper_hysteresis": {
+          "gripper_frames_decluttered": 0
+        }
+      },
+      "gates": {
+        "no_nan": {
+          "nan_or_inf_found": false
+        },
+        "timestamp_gaps": {
+          "n_gaps": 0,
+          "non_monotonic": false
+        },
+        "blur_frac_gate": {
+          "blur_frac": 0.13185654008438819,
+          "threshold": 0.1152
+        },
+        "min_length": {
+          "length": 948,
+          "threshold": 300
+        }
+      },
+      "annotations": {},
+      "kept": false,
+      "dropped_by": "blur_frac_gate",
+      "n_frames_in": 1100,
+      "n_frames_out": 0
+    },
+    "14": {
+      "episode_index": 14,
+      "transforms": {
+        "lag_correct": {
+          "frames_lost_to_lag": 5
+        },
+        "dwell_trim": {
+          "boundary_frame": 871,
+          "boundary_source": "gripper_release_knee",
+          "cut_at_frame": 896,
+          "frames_trimmed": 199
+        },
+        "gripper_hysteresis": {
+          "gripper_frames_decluttered": 0
+        }
+      },
+      "gates": {
+        "no_nan": {
+          "nan_or_inf_found": false
+        },
+        "timestamp_gaps": {
+          "n_gaps": 0,
+          "non_monotonic": false
+        },
+        "blur_frac_gate": {
+          "blur_frac": 0.10825892857142858,
+          "threshold": 0.1152
+        },
+        "min_length": {
+          "length": 896,
+          "threshold": 300
+        }
+      },
+      "annotations": {
+        "video_quality": {
+          "cam_left_wrist": {
+            "blur_p10_threshold": 19.75985568791284,
+            "mean_blur_weight": 0.9781054578188293,
+            "frac_flicker_candidate": 0.10714285714285714,
+            "frac_overexposed": 0.0
+          }
+        },
+        "torque_review": {
+          "candidate_failure_frames": 16
+        },
+        "structural_outlier": {
+          "available": true,
+          "structural_z": 2.023472278429786,
+          "dominant_feature": "l_nseg",
+          "feature_value": 9.0,
+          "population_median": 12.0,
+          "flagged": false,
+          "z_threshold": 3.5
+        }
+      },
+      "kept": true,
+      "dropped_by": null,
+      "n_frames_in": 1100,
+      "n_frames_out": 896
+    },
+    "15": {
+      "episode_index": 15,
+      "transforms": {
+        "lag_correct": {
+          "frames_lost_to_lag": 5
+        },
+        "dwell_trim": {
+          "boundary_frame": 995,
+          "boundary_source": "gripper_release_knee",
+          "cut_at_frame": 1020,
+          "frames_trimmed": 75
+        },
+        "gripper_hysteresis": {
+          "gripper_frames_decluttered": 0
+        }
+      },
+      "gates": {
+        "no_nan": {
+          "nan_or_inf_found": false
+        },
+        "timestamp_gaps": {
+          "n_gaps": 0,
+          "non_monotonic": false
+        },
+        "blur_frac_gate": {
+          "blur_frac": 0.07254901960784314,
+          "threshold": 0.1152
+        },
+        "min_length": {
+          "length": 1020,
+          "threshold": 300
+        }
+      },
+      "annotations": {
+        "video_quality": {
+          "cam_left_wrist": {
+            "blur_p10_threshold": 19.75985568791284,
+            "mean_blur_weight": 0.9854524027041752,
+            "frac_flicker_candidate": 0.1,
+            "frac_overexposed": 0.0
+          }
+        },
+        "torque_review": {
+          "candidate_failure_frames": 7
+        },
+        "structural_outlier": {
+          "available": true,
+          "structural_z": 4.375542619168682,
+          "dominant_feature": "r_retreat_dur",
+          "feature_value": 100.0,
+          "population_median": 226.5,
+          "flagged": true,
+          "z_threshold": 3.5
+        }
+      },
+      "kept": true,
+      "dropped_by": null,
+      "n_frames_in": 1100,
+      "n_frames_out": 1020
+    },
+    "16": {
+      "episode_index": 16,
+      "transforms": {
+        "lag_correct": {
+          "frames_lost_to_lag": 5
+        },
+        "dwell_trim": {
+          "boundary_frame": 799,
+          "boundary_source": "gripper_release_knee",
+          "cut_at_frame": 824,
+          "frames_trimmed": 271
+        },
+        "gripper_hysteresis": {
+          "gripper_frames_decluttered": 0
+        }
+      },
+      "gates": {
+        "no_nan": {
+          "nan_or_inf_found": false
+        },
+        "timestamp_gaps": {
+          "n_gaps": 0,
+          "non_monotonic": false
+        },
+        "blur_frac_gate": {
+          "blur_frac": 0.12014563106796117,
+          "threshold": 0.1152
+        },
+        "min_length": {
+          "length": 824,
+          "threshold": 300
+        }
+      },
+      "annotations": {},
+      "kept": false,
+      "dropped_by": "blur_frac_gate",
+      "n_frames_in": 1100,
+      "n_frames_out": 0
+    },
+    "17": {
+      "episode_index": 17,
+      "transforms": {
+        "lag_correct": {
+          "frames_lost_to_lag": 5
+        },
+        "dwell_trim": {
+          "boundary_frame": 882,
+          "boundary_source": "gripper_release_knee",
+          "cut_at_frame": 907,
+          "frames_trimmed": 188
+        },
+        "gripper_hysteresis": {
+          "gripper_frames_decluttered": 0
+        }
+      },
+      "gates": {
+        "no_nan": {
+          "nan_or_inf_found": false
+        },
+        "timestamp_gaps": {
+          "n_gaps": 0,
+          "non_monotonic": false
+        },
+        "blur_frac_gate": {
+          "blur_frac": 0.14773980154355015,
+          "threshold": 0.1152
+        },
+        "min_length": {
+          "length": 907,
+          "threshold": 300
+        }
+      },
+      "annotations": {},
+      "kept": false,
+      "dropped_by": "blur_frac_gate",
+      "n_frames_in": 1100,
+      "n_frames_out": 0
+    },
+    "18": {
+      "episode_index": 18,
+      "transforms": {
+        "lag_correct": {
+          "frames_lost_to_lag": 5
+        },
+        "dwell_trim": {
+          "boundary_frame": 914,
+          "boundary_source": "gripper_release_knee",
+          "cut_at_frame": 939,
+          "frames_trimmed": 156
+        },
+        "gripper_hysteresis": {
+          "gripper_frames_decluttered": 0
+        }
+      },
+      "gates": {
+        "no_nan": {
+          "nan_or_inf_found": false
+        },
+        "timestamp_gaps": {
+          "n_gaps": 0,
+          "non_monotonic": false
+        },
+        "blur_frac_gate": {
+          "blur_frac": 0.1235356762513312,
+          "threshold": 0.1152
+        },
+        "min_length": {
+          "length": 939,
+          "threshold": 300
+        }
+      },
+      "annotations": {},
+      "kept": false,
+      "dropped_by": "blur_frac_gate",
+      "n_frames_in": 1100,
+      "n_frames_out": 0
+    },
+    "19": {
+      "episode_index": 19,
+      "transforms": {
+        "lag_correct": {
+          "frames_lost_to_lag": 5
+        },
+        "dwell_trim": {
+          "boundary_frame": 867,
+          "boundary_source": "gripper_release_knee",
+          "cut_at_frame": 892,
+          "frames_trimmed": 203
+        },
+        "gripper_hysteresis": {
+          "gripper_frames_decluttered": 0
+        }
+      },
+      "gates": {
+        "no_nan": {
+          "nan_or_inf_found": false
+        },
+        "timestamp_gaps": {
+          "n_gaps": 0,
+          "non_monotonic": false
+        },
+        "blur_frac_gate": {
+          "blur_frac": 0.09865470852017937,
+          "threshold": 0.1152
+        },
+        "min_length": {
+          "length": 892,
+          "threshold": 300
+        }
+      },
+      "annotations": {
+        "video_quality": {
+          "cam_left_wrist": {
+            "blur_p10_threshold": 19.75985568791284,
+            "mean_blur_weight": 0.9754440030851504,
+            "frac_flicker_candidate": 0.09192825112107623,
+            "frac_overexposed": 0.0
+          }
+        },
+        "torque_review": {
+          "candidate_failure_frames": 7
+        },
+        "structural_outlier": {
+          "available": true,
+          "structural_z": 2.023472278429786,
+          "dominant_feature": "l_nseg",
+          "feature_value": 15.0,
+          "population_median": 12.0,
+          "flagged": false,
+          "z_threshold": 3.5
+        }
+      },
+      "kept": true,
+      "dropped_by": null,
+      "n_frames_in": 1100,
+      "n_frames_out": 892
+    },
+    "20": {
+      "episode_index": 20,
+      "transforms": {
+        "lag_correct": {
+          "frames_lost_to_lag": 5
+        },
+        "dwell_trim": {
+          "boundary_frame": 991,
+          "boundary_source": "gripper_release_knee",
+          "cut_at_frame": 1016,
+          "frames_trimmed": 79
+        },
+        "gripper_hysteresis": {
+          "gripper_frames_decluttered": 0
+        }
+      },
+      "gates": {
+        "no_nan": {
+          "nan_or_inf_found": false
+        },
+        "timestamp_gaps": {
+          "n_gaps": 0,
+          "non_monotonic": false
+        },
+        "blur_frac_gate": {
+          "blur_frac": 0.11811023622047244,
+          "threshold": 0.1152
+        },
+        "min_length": {
+          "length": 1016,
+          "threshold": 300
+        }
+      },
+      "annotations": {},
+      "kept": false,
+      "dropped_by": "blur_frac_gate",
+      "n_frames_in": 1100,
+      "n_frames_out": 0
+    },
+    "21": {
+      "episode_index": 21,
+      "transforms": {
+        "lag_correct": {
+          "frames_lost_to_lag": 5
+        },
+        "dwell_trim": {
+          "boundary_frame": 849,
+          "boundary_source": "gripper_release_knee",
+          "cut_at_frame": 874,
+          "frames_trimmed": 221
+        },
+        "gripper_hysteresis": {
+          "gripper_frames_decluttered": 0
+        }
+      },
+      "gates": {
+        "no_nan": {
+          "nan_or_inf_found": false
+        },
+        "timestamp_gaps": {
+          "n_gaps": 0,
+          "non_monotonic": false
+        },
+        "blur_frac_gate": {
+          "blur_frac": 0.12013729977116705,
+          "threshold": 0.1152
+        },
+        "min_length": {
+          "length": 874,
+          "threshold": 300
+        }
+      },
+      "annotations": {},
+      "kept": false,
+      "dropped_by": "blur_frac_gate",
+      "n_frames_in": 1100,
+      "n_frames_out": 0
+    },
+    "22": {
+      "episode_index": 22,
+      "transforms": {
+        "lag_correct": {
+          "frames_lost_to_lag": 5
+        },
+        "dwell_trim": {
+          "boundary_frame": 856,
+          "boundary_source": "gripper_release_knee",
+          "cut_at_frame": 881,
+          "frames_trimmed": 214
+        },
+        "gripper_hysteresis": {
+          "gripper_frames_decluttered": 0
+        }
+      },
+      "gates": {
+        "no_nan": {
+          "nan_or_inf_found": false
+        },
+        "timestamp_gaps": {
+          "n_gaps": 0,
+          "non_monotonic": false
+        },
+        "blur_frac_gate": {
+          "blur_frac": 0.11691259931895573,
+          "threshold": 0.1152
+        },
+        "min_length": {
+          "length": 881,
+          "threshold": 300
+        }
+      },
+      "annotations": {},
+      "kept": false,
+      "dropped_by": "blur_frac_gate",
+      "n_frames_in": 1100,
+      "n_frames_out": 0
+    },
+    "23": {
+      "episode_index": 23,
+      "transforms": {
+        "lag_correct": {
+          "frames_lost_to_lag": 5
+        },
+        "dwell_trim": {
+          "boundary_frame": 882,
+          "boundary_source": "gripper_release_knee",
+          "cut_at_frame": 907,
+          "frames_trimmed": 188
+        },
+        "gripper_hysteresis": {
+          "gripper_frames_decluttered": 0
+        }
+      },
+      "gates": {
+        "no_nan": {
+          "nan_or_inf_found": false
+        },
+        "timestamp_gaps": {
+          "n_gaps": 0,
+          "non_monotonic": false
+        },
+        "blur_frac_gate": {
+          "blur_frac": 0.09151047409040794,
+          "threshold": 0.1152
+        },
+        "min_length": {
+          "length": 907,
+          "threshold": 300
+        }
+      },
+      "annotations": {
+        "video_quality": {
+          "cam_left_wrist": {
+            "blur_p10_threshold": 19.75985568791284,
+            "mean_blur_weight": 0.9810555724823354,
+            "frac_flicker_candidate": 0.1631753031973539,
+            "frac_overexposed": 0.0
+          }
+        },
+        "torque_review": {
+          "candidate_failure_frames": 6
+        },
+        "structural_outlier": {
+          "available": true,
+          "structural_z": 1.1562698733884489,
+          "dominant_feature": "n_torque",
+          "feature_value": 6.0,
+          "population_median": 12.0,
+          "flagged": false,
+          "z_threshold": 3.5
+        }
+      },
+      "kept": true,
+      "dropped_by": null,
+      "n_frames_in": 1100,
+      "n_frames_out": 907
+    },
+    "24": {
+      "episode_index": 24,
+      "transforms": {
+        "lag_correct": {
+          "frames_lost_to_lag": 5
+        },
+        "dwell_trim": {
+          "boundary_frame": 853,
+          "boundary_source": "gripper_release_knee",
+          "cut_at_frame": 878,
+          "frames_trimmed": 217
+        },
+        "gripper_hysteresis": {
+          "gripper_frames_decluttered": 0
+        }
+      },
+      "gates": {
+        "no_nan": {
+          "nan_or_inf_found": false
+        },
+        "timestamp_gaps": {
+          "n_gaps": 0,
+          "non_monotonic": false
+        },
+        "blur_frac_gate": {
+          "blur_frac": 0.12300683371298406,
+          "threshold": 0.1152
+        },
+        "min_length": {
+          "length": 878,
+          "threshold": 300
+        }
+      },
+      "annotations": {},
+      "kept": false,
+      "dropped_by": "blur_frac_gate",
+      "n_frames_in": 1100,
+      "n_frames_out": 0
+    },
+    "25": {
+      "episode_index": 25,
+      "transforms": {
+        "lag_correct": {
+          "frames_lost_to_lag": 5
+        },
+        "dwell_trim": {
+          "boundary_frame": 764,
+          "boundary_source": "gripper_release_knee",
+          "cut_at_frame": 789,
+          "frames_trimmed": 306
+        },
+        "gripper_hysteresis": {
+          "gripper_frames_decluttered": 0
+        }
+      },
+      "gates": {
+        "no_nan": {
+          "nan_or_inf_found": false
+        },
+        "timestamp_gaps": {
+          "n_gaps": 0,
+          "non_monotonic": false
+        },
+        "blur_frac_gate": {
+          "blur_frac": 0.12167300380228137,
+          "threshold": 0.1152
+        },
+        "min_length": {
+          "length": 789,
+          "threshold": 300
+        }
+      },
+      "annotations": {},
+      "kept": false,
+      "dropped_by": "blur_frac_gate",
+      "n_frames_in": 1100,
+      "n_frames_out": 0
+    },
+    "26": {
+      "episode_index": 26,
+      "transforms": {
+        "lag_correct": {
+          "frames_lost_to_lag": 5
+        },
+        "dwell_trim": {
+          "boundary_frame": 801,
+          "boundary_source": "gripper_release_knee",
+          "cut_at_frame": 826,
+          "frames_trimmed": 269
+        },
+        "gripper_hysteresis": {
+          "gripper_frames_decluttered": 0
+        }
+      },
+      "gates": {
+        "no_nan": {
+          "nan_or_inf_found": false
+        },
+        "timestamp_gaps": {
+          "n_gaps": 0,
+          "non_monotonic": false
+        },
+        "blur_frac_gate": {
+          "blur_frac": 0.13196125907990314,
+          "threshold": 0.1152
+        },
+        "min_length": {
+          "length": 826,
+          "threshold": 300
+        }
+      },
+      "annotations": {},
+      "kept": false,
+      "dropped_by": "blur_frac_gate",
+      "n_frames_in": 1100,
+      "n_frames_out": 0
+    },
+    "27": {
+      "episode_index": 27,
+      "transforms": {
+        "lag_correct": {
+          "frames_lost_to_lag": 5
+        },
+        "dwell_trim": {
+          "boundary_frame": 822,
+          "boundary_source": "gripper_release_knee",
+          "cut_at_frame": 847,
+          "frames_trimmed": 248
+        },
+        "gripper_hysteresis": {
+          "gripper_frames_decluttered": 0
+        }
+      },
+      "gates": {
+        "no_nan": {
+          "nan_or_inf_found": false
+        },
+        "timestamp_gaps": {
+          "n_gaps": 0,
+          "non_monotonic": false
+        },
+        "blur_frac_gate": {
+          "blur_frac": 0.1038961038961039,
+          "threshold": 0.1152
+        },
+        "min_length": {
+          "length": 847,
+          "threshold": 300
+        }
+      },
+      "annotations": {
+        "video_quality": {
+          "cam_left_wrist": {
+            "blur_p10_threshold": 19.75985568791284,
+            "mean_blur_weight": 0.977168889129223,
+            "frac_flicker_candidate": 0.1204250295159386,
+            "frac_overexposed": 0.0
+          }
+        },
+        "torque_review": {
+          "candidate_failure_frames": 9
+        },
+        "structural_outlier": {
+          "available": true,
+          "structural_z": 1.0117361392148927,
+          "dominant_feature": "r_transport_dur",
+          "feature_value": 48.0,
+          "population_median": 57.0,
+          "flagged": false,
+          "z_threshold": 3.5
+        }
+      },
+      "kept": true,
+      "dropped_by": null,
+      "n_frames_in": 1100,
+      "n_frames_out": 847
+    },
+    "28": {
+      "episode_index": 28,
+      "transforms": {
+        "lag_correct": {
+          "frames_lost_to_lag": 5
+        },
+        "dwell_trim": {
+          "boundary_frame": 904,
+          "boundary_source": "gripper_release_knee",
+          "cut_at_frame": 929,
+          "frames_trimmed": 166
+        },
+        "gripper_hysteresis": {
+          "gripper_frames_decluttered": 0
+        }
+      },
+      "gates": {
+        "no_nan": {
+          "nan_or_inf_found": false
+        },
+        "timestamp_gaps": {
+          "n_gaps": 0,
+          "non_monotonic": false
+        },
+        "blur_frac_gate": {
+          "blur_frac": 0.13885898815931108,
+          "threshold": 0.1152
+        },
+        "min_length": {
+          "length": 929,
+          "threshold": 300
+        }
+      },
+      "annotations": {},
+      "kept": false,
+      "dropped_by": "blur_frac_gate",
+      "n_frames_in": 1100,
+      "n_frames_out": 0
+    },
+    "29": {
+      "episode_index": 29,
+      "transforms": {
+        "lag_correct": {
+          "frames_lost_to_lag": 5
+        },
+        "dwell_trim": {
+          "boundary_frame": 803,
+          "boundary_source": "gripper_release_knee",
+          "cut_at_frame": 828,
+          "frames_trimmed": 267
+        },
+        "gripper_hysteresis": {
+          "gripper_frames_decluttered": 0
+        }
+      },
+      "gates": {
+        "no_nan": {
+          "nan_or_inf_found": false
+        },
+        "timestamp_gaps": {
+          "n_gaps": 0,
+          "non_monotonic": false
+        },
+        "blur_frac_gate": {
+          "blur_frac": 0.07971014492753623,
+          "threshold": 0.1152
+        },
+        "min_length": {
+          "length": 828,
+          "threshold": 300
+        }
+      },
+      "annotations": {
+        "video_quality": {
+          "cam_left_wrist": {
+            "blur_p10_threshold": 19.75985568791284,
+            "mean_blur_weight": 0.982740126688659,
+            "frac_flicker_candidate": 0.12077294685990338,
+            "frac_overexposed": 0.0
+          }
+        },
+        "torque_review": {
+          "candidate_failure_frames": 6
+        },
+        "structural_outlier": {
+          "available": true,
+          "structural_z": 1.5738117721120555,
+          "dominant_feature": "r_transport_dur",
+          "feature_value": 71.0,
+          "population_median": 57.0,
+          "flagged": false,
+          "z_threshold": 3.5
+        }
+      },
+      "kept": true,
+      "dropped_by": null,
+      "n_frames_in": 1100,
+      "n_frames_out": 828
+    },
+    "30": {
+      "episode_index": 30,
+      "transforms": {
+        "lag_correct": {
+          "frames_lost_to_lag": 5
+        },
+        "dwell_trim": {
+          "boundary_frame": 851,
+          "boundary_source": "gripper_release_knee",
+          "cut_at_frame": 876,
+          "frames_trimmed": 219
+        },
+        "gripper_hysteresis": {
+          "gripper_frames_decluttered": 0
+        }
+      },
+      "gates": {
+        "no_nan": {
+          "nan_or_inf_found": false
+        },
+        "timestamp_gaps": {
+          "n_gaps": 0,
+          "non_monotonic": false
+        },
+        "blur_frac_gate": {
+          "blur_frac": 0.091324200913242,
+          "threshold": 0.1152
+        },
+        "min_length": {
+          "length": 876,
+          "threshold": 300
+        }
+      },
+      "annotations": {
+        "video_quality": {
+          "cam_left_wrist": {
+            "blur_p10_threshold": 19.75985568791284,
+            "mean_blur_weight": 0.9864842891681619,
+            "frac_flicker_candidate": 0.0958904109589041,
+            "frac_overexposed": 0.0
+          }
+        },
+        "torque_review": {
+          "candidate_failure_frames": 4
+        },
+        "structural_outlier": {
+          "available": true,
+          "structural_z": 2.023472278429786,
+          "dominant_feature": "r_nseg",
+          "feature_value": 14.0,
+          "population_median": 11.0,
+          "flagged": false,
+          "z_threshold": 3.5
+        }
+      },
+      "kept": true,
+      "dropped_by": null,
+      "n_frames_in": 1100,
+      "n_frames_out": 876
+    },
+    "31": {
+      "episode_index": 31,
+      "transforms": {
+        "lag_correct": {
+          "frames_lost_to_lag": 5
+        },
+        "dwell_trim": {
+          "boundary_frame": 827,
+          "boundary_source": "gripper_release_knee",
+          "cut_at_frame": 852,
+          "frames_trimmed": 243
+        },
+        "gripper_hysteresis": {
+          "gripper_frames_decluttered": 0
+        }
+      },
+      "gates": {
+        "no_nan": {
+          "nan_or_inf_found": false
+        },
+        "timestamp_gaps": {
+          "n_gaps": 0,
+          "non_monotonic": false
+        },
+        "blur_frac_gate": {
+          "blur_frac": 0.11150234741784038,
+          "threshold": 0.1152
+        },
+        "min_length": {
+          "length": 852,
+          "threshold": 300
+        }
+      },
+      "annotations": {
+        "video_quality": {
+          "cam_left_wrist": {
+            "blur_p10_threshold": 19.75985568791284,
+            "mean_blur_weight": 0.9785316175397137,
+            "frac_flicker_candidate": 0.10915492957746478,
+            "frac_overexposed": 0.0
+          }
+        },
+        "torque_review": {
+          "candidate_failure_frames": 7
+        },
+        "structural_outlier": {
+          "available": true,
+          "structural_z": 0.9635582278237074,
+          "dominant_feature": "n_torque",
+          "feature_value": 7.0,
+          "population_median": 12.0,
+          "flagged": false,
+          "z_threshold": 3.5
+        }
+      },
+      "kept": true,
+      "dropped_by": null,
+      "n_frames_in": 1100,
+      "n_frames_out": 852
+    },
+    "32": {
+      "episode_index": 32,
+      "transforms": {
+        "lag_correct": {
+          "frames_lost_to_lag": 5
+        },
+        "dwell_trim": {
+          "boundary_frame": 880,
+          "boundary_source": "gripper_release_knee",
+          "cut_at_frame": 905,
+          "frames_trimmed": 190
+        },
+        "gripper_hysteresis": {
+          "gripper_frames_decluttered": 0
+        }
+      },
+      "gates": {
+        "no_nan": {
+          "nan_or_inf_found": false
+        },
+        "timestamp_gaps": {
+          "n_gaps": 0,
+          "non_monotonic": false
+        },
+        "blur_frac_gate": {
+          "blur_frac": 0.08508287292817679,
+          "threshold": 0.1152
+        },
+        "min_length": {
+          "length": 905,
+          "threshold": 300
+        }
+      },
+      "annotations": {
+        "video_quality": {
+          "cam_left_wrist": {
+            "blur_p10_threshold": 19.75985568791284,
+            "mean_blur_weight": 0.9843645191547293,
+            "frac_flicker_candidate": 0.10718232044198896,
+            "frac_overexposed": 0.0
+          }
+        },
+        "torque_review": {
+          "candidate_failure_frames": 10
+        },
+        "structural_outlier": {
+          "available": true,
+          "structural_z": 1.0117361392148927,
+          "dominant_feature": "r_transport_dur",
+          "feature_value": 66.0,
+          "population_median": 57.0,
+          "flagged": false,
+          "z_threshold": 3.5
+        }
+      },
+      "kept": true,
+      "dropped_by": null,
+      "n_frames_in": 1100,
+      "n_frames_out": 905
+    },
+    "33": {
+      "episode_index": 33,
+      "transforms": {
+        "lag_correct": {
+          "frames_lost_to_lag": 5
+        },
+        "dwell_trim": {
+          "boundary_frame": 815,
+          "boundary_source": "gripper_release_knee",
+          "cut_at_frame": 840,
+          "frames_trimmed": 255
+        },
+        "gripper_hysteresis": {
+          "gripper_frames_decluttered": 0
+        }
+      },
+      "gates": {
+        "no_nan": {
+          "nan_or_inf_found": false
+        },
+        "timestamp_gaps": {
+          "n_gaps": 0,
+          "non_monotonic": false
+        },
+        "blur_frac_gate": {
+          "blur_frac": 0.10357142857142858,
+          "threshold": 0.1152
+        },
+        "min_length": {
+          "length": 840,
+          "threshold": 300
+        }
+      },
+      "annotations": {
+        "video_quality": {
+          "cam_left_wrist": {
+            "blur_p10_threshold": 19.75985568791284,
+            "mean_blur_weight": 0.9794942570348512,
+            "frac_flicker_candidate": 0.12142857142857143,
+            "frac_overexposed": 0.0
+          }
+        },
+        "torque_review": {
+          "candidate_failure_frames": 8
+        },
+        "structural_outlier": {
+          "available": true,
+          "structural_z": 2.023472278429786,
+          "dominant_feature": "l_nseg",
+          "feature_value": 9.0,
+          "population_median": 12.0,
+          "flagged": false,
+          "z_threshold": 3.5
+        }
+      },
+      "kept": true,
+      "dropped_by": null,
+      "n_frames_in": 1100,
+      "n_frames_out": 840
+    },
+    "34": {
+      "episode_index": 34,
+      "transforms": {
+        "lag_correct": {
+          "frames_lost_to_lag": 5
+        },
+        "dwell_trim": {
+          "boundary_frame": 871,
+          "boundary_source": "gripper_release_knee",
+          "cut_at_frame": 896,
+          "frames_trimmed": 199
+        },
+        "gripper_hysteresis": {
+          "gripper_frames_decluttered": 0
+        }
+      },
+      "gates": {
+        "no_nan": {
+          "nan_or_inf_found": false
+        },
+        "timestamp_gaps": {
+          "n_gaps": 0,
+          "non_monotonic": false
+        },
+        "blur_frac_gate": {
+          "blur_frac": 0.11607142857142858,
+          "threshold": 0.1152
+        },
+        "min_length": {
+          "length": 896,
+          "threshold": 300
+        }
+      },
+      "annotations": {},
+      "kept": false,
+      "dropped_by": "blur_frac_gate",
+      "n_frames_in": 1100,
+      "n_frames_out": 0
+    },
+    "35": {
+      "episode_index": 35,
+      "transforms": {
+        "lag_correct": {
+          "frames_lost_to_lag": 5
+        },
+        "dwell_trim": {
+          "boundary_frame": 851,
+          "boundary_source": "gripper_release_knee",
+          "cut_at_frame": 876,
+          "frames_trimmed": 219
+        },
+        "gripper_hysteresis": {
+          "gripper_frames_decluttered": 0
+        }
+      },
+      "gates": {
+        "no_nan": {
+          "nan_or_inf_found": false
+        },
+        "timestamp_gaps": {
+          "n_gaps": 0,
+          "non_monotonic": false
+        },
+        "blur_frac_gate": {
+          "blur_frac": 0.07534246575342465,
+          "threshold": 0.1152
+        },
+        "min_length": {
+          "length": 876,
+          "threshold": 300
+        }
+      },
+      "annotations": {
+        "video_quality": {
+          "cam_left_wrist": {
+            "blur_p10_threshold": 19.75985568791284,
+            "mean_blur_weight": 0.985536915467295,
+            "frac_flicker_candidate": 0.1050228310502283,
+            "frac_overexposed": 0.0
+          }
+        },
+        "torque_review": {
+          "candidate_failure_frames": 8
+        },
+        "structural_outlier": {
+          "available": true,
+          "structural_z": 1.5738117721120555,
+          "dominant_feature": "r_transport_dur",
+          "feature_value": 43.0,
+          "population_median": 57.0,
+          "flagged": false,
+          "z_threshold": 3.5
+        }
+      },
+      "kept": true,
+      "dropped_by": null,
+      "n_frames_in": 1100,
+      "n_frames_out": 876
+    },
+    "36": {
+      "episode_index": 36,
+      "transforms": {
+        "lag_correct": {
+          "frames_lost_to_lag": 5
+        },
+        "dwell_trim": {
+          "boundary_frame": 792,
+          "boundary_source": "gripper_release_knee",
+          "cut_at_frame": 817,
+          "frames_trimmed": 278
+        },
+        "gripper_hysteresis": {
+          "gripper_frames_decluttered": 0
+        }
+      },
+      "gates": {
+        "no_nan": {
+          "nan_or_inf_found": false
+        },
+        "timestamp_gaps": {
+          "n_gaps": 0,
+          "non_monotonic": false
+        },
+        "blur_frac_gate": {
+          "blur_frac": 0.0832313341493268,
+          "threshold": 0.1152
+        },
+        "min_length": {
+          "length": 817,
+          "threshold": 300
+        }
+      },
+      "annotations": {
+        "video_quality": {
+          "cam_left_wrist": {
+            "blur_p10_threshold": 19.75985568791284,
+            "mean_blur_weight": 0.9859673833223837,
+            "frac_flicker_candidate": 0.10281517747858017,
+            "frac_overexposed": 0.0
+          }
+        },
+        "torque_review": {
+          "candidate_failure_frames": 11
+        },
+        "structural_outlier": {
+          "available": true,
+          "structural_z": 3.3724537973829762,
+          "dominant_feature": "l_nseg",
+          "feature_value": 7.0,
+          "population_median": 12.0,
+          "flagged": false,
+          "z_threshold": 3.5
+        }
+      },
+      "kept": true,
+      "dropped_by": null,
+      "n_frames_in": 1100,
+      "n_frames_out": 817
+    },
+    "37": {
+      "episode_index": 37,
+      "transforms": {
+        "lag_correct": {
+          "frames_lost_to_lag": 5
+        },
+        "dwell_trim": {
+          "boundary_frame": 776,
+          "boundary_source": "gripper_release_knee",
+          "cut_at_frame": 801,
+          "frames_trimmed": 294
+        },
+        "gripper_hysteresis": {
+          "gripper_frames_decluttered": 0
+        }
+      },
+      "gates": {
+        "no_nan": {
+          "nan_or_inf_found": false
+        },
+        "timestamp_gaps": {
+          "n_gaps": 0,
+          "non_monotonic": false
+        },
+        "blur_frac_gate": {
+          "blur_frac": 0.09363295880149813,
+          "threshold": 0.1152
+        },
+        "min_length": {
+          "length": 801,
+          "threshold": 300
+        }
+      },
+      "annotations": {
+        "video_quality": {
+          "cam_left_wrist": {
+            "blur_p10_threshold": 19.75985568791284,
+            "mean_blur_weight": 0.9816370552045226,
+            "frac_flicker_candidate": 0.11235955056179775,
+            "frac_overexposed": 0.0
+          }
+        },
+        "torque_review": {
+          "candidate_failure_frames": 11
+        },
+        "structural_outlier": {
+          "available": true,
+          "structural_z": 3.3724537973829762,
+          "dominant_feature": "l_nseg",
+          "feature_value": 7.0,
+          "population_median": 12.0,
+          "flagged": false,
+          "z_threshold": 3.5
+        }
+      },
+      "kept": true,
+      "dropped_by": null,
+      "n_frames_in": 1100,
+      "n_frames_out": 801
+    },
+    "38": {
+      "episode_index": 38,
+      "transforms": {
+        "lag_correct": {
+          "frames_lost_to_lag": 5
+        },
+        "dwell_trim": {
+          "boundary_frame": 964,
+          "boundary_source": "gripper_release_knee",
+          "cut_at_frame": 989,
+          "frames_trimmed": 106
+        },
+        "gripper_hysteresis": {
+          "gripper_frames_decluttered": 0
+        }
+      },
+      "gates": {
+        "no_nan": {
+          "nan_or_inf_found": false
+        },
+        "timestamp_gaps": {
+          "n_gaps": 0,
+          "non_monotonic": false
+        },
+        "blur_frac_gate": {
+          "blur_frac": 0.12841253791708795,
+          "threshold": 0.1152
+        },
+        "min_length": {
+          "length": 989,
+          "threshold": 300
+        }
+      },
+      "annotations": {},
+      "kept": false,
+      "dropped_by": "blur_frac_gate",
+      "n_frames_in": 1100,
+      "n_frames_out": 0
+    },
+    "39": {
+      "episode_index": 39,
+      "transforms": {
+        "lag_correct": {
+          "frames_lost_to_lag": 5
+        },
+        "dwell_trim": {
+          "boundary_frame": 933,
+          "boundary_source": "gripper_release_knee",
+          "cut_at_frame": 958,
+          "frames_trimmed": 137
+        },
+        "gripper_hysteresis": {
+          "gripper_frames_decluttered": 0
+        }
+      },
+      "gates": {
+        "no_nan": {
+          "nan_or_inf_found": false
+        },
+        "timestamp_gaps": {
+          "n_gaps": 0,
+          "non_monotonic": false
+        },
+        "blur_frac_gate": {
+          "blur_frac": 0.13883089770354906,
+          "threshold": 0.1152
+        },
+        "min_length": {
+          "length": 958,
+          "threshold": 300
+        }
+      },
+      "annotations": {},
+      "kept": false,
+      "dropped_by": "blur_frac_gate",
+      "n_frames_in": 1100,
+      "n_frames_out": 0
+    },
+    "40": {
+      "episode_index": 40,
+      "transforms": {
+        "lag_correct": {
+          "frames_lost_to_lag": 5
+        },
+        "dwell_trim": {
+          "boundary_frame": 775,
+          "boundary_source": "gripper_release_knee",
+          "cut_at_frame": 800,
+          "frames_trimmed": 295
+        },
+        "gripper_hysteresis": {
+          "gripper_frames_decluttered": 0
+        }
+      },
+      "gates": {
+        "no_nan": {
+          "nan_or_inf_found": false
+        },
+        "timestamp_gaps": {
+          "n_gaps": 0,
+          "non_monotonic": false
+        },
+        "blur_frac_gate": {
+          "blur_frac": 0.10625,
+          "threshold": 0.1152
+        },
+        "min_length": {
+          "length": 800,
+          "threshold": 300
+        }
+      },
+      "annotations": {
+        "video_quality": {
+          "cam_left_wrist": {
+            "blur_p10_threshold": 19.75985568791284,
+            "mean_blur_weight": 0.9794693937731913,
+            "frac_flicker_candidate": 0.1225,
+            "frac_overexposed": 0.0
+          }
+        },
+        "torque_review": {
+          "candidate_failure_frames": 14
+        },
+        "structural_outlier": {
+          "available": true,
+          "structural_z": 2.023472278429786,
+          "dominant_feature": "l_nseg",
+          "feature_value": 9.0,
+          "population_median": 12.0,
+          "flagged": false,
+          "z_threshold": 3.5
+        }
+      },
+      "kept": true,
+      "dropped_by": null,
+      "n_frames_in": 1100,
+      "n_frames_out": 800
+    },
+    "41": {
+      "episode_index": 41,
+      "transforms": {
+        "lag_correct": {
+          "frames_lost_to_lag": 5
+        },
+        "dwell_trim": {
+          "boundary_frame": 934,
+          "boundary_source": "gripper_release_knee",
+          "cut_at_frame": 959,
+          "frames_trimmed": 136
+        },
+        "gripper_hysteresis": {
+          "gripper_frames_decluttered": 0
+        }
+      },
+      "gates": {
+        "no_nan": {
+          "nan_or_inf_found": false
+        },
+        "timestamp_gaps": {
+          "n_gaps": 0,
+          "non_monotonic": false
+        },
+        "blur_frac_gate": {
+          "blur_frac": 0.0948905109489051,
+          "threshold": 0.1152
+        },
+        "min_length": {
+          "length": 959,
+          "threshold": 300
+        }
+      },
+      "annotations": {
+        "video_quality": {
+          "cam_left_wrist": {
+            "blur_p10_threshold": 19.75985568791284,
+            "mean_blur_weight": 0.9810225372068684,
+            "frac_flicker_candidate": 0.09697601668404589,
+            "frac_overexposed": 0.0
+          }
+        },
+        "torque_review": {
+          "candidate_failure_frames": 5
+        },
+        "structural_outlier": {
+          "available": true,
+          "structural_z": 2.8882040213484976,
+          "dominant_feature": "r_retreat_dur",
+          "feature_value": 143.0,
+          "population_median": 226.5,
+          "flagged": false,
+          "z_threshold": 3.5
+        }
+      },
+      "kept": true,
+      "dropped_by": null,
+      "n_frames_in": 1100,
+      "n_frames_out": 959
+    },
+    "42": {
+      "episode_index": 42,
+      "transforms": {
+        "lag_correct": {
+          "frames_lost_to_lag": 5
+        },
+        "dwell_trim": {
+          "boundary_frame": 855,
+          "boundary_source": "gripper_release_knee",
+          "cut_at_frame": 880,
+          "frames_trimmed": 215
+        },
+        "gripper_hysteresis": {
+          "gripper_frames_decluttered": 0
+        }
+      },
+      "gates": {
+        "no_nan": {
+          "nan_or_inf_found": false
+        },
+        "timestamp_gaps": {
+          "n_gaps": 0,
+          "non_monotonic": false
+        },
+        "blur_frac_gate": {
+          "blur_frac": 0.1159090909090909,
+          "threshold": 0.1152
+        },
+        "min_length": {
+          "length": 880,
+          "threshold": 300
+        }
+      },
+      "annotations": {},
+      "kept": false,
+      "dropped_by": "blur_frac_gate",
+      "n_frames_in": 1100,
+      "n_frames_out": 0
+    },
+    "43": {
+      "episode_index": 43,
+      "transforms": {
+        "lag_correct": {
+          "frames_lost_to_lag": 5
+        },
+        "dwell_trim": {
+          "boundary_frame": 852,
+          "boundary_source": "gripper_release_knee",
+          "cut_at_frame": 877,
+          "frames_trimmed": 218
+        },
+        "gripper_hysteresis": {
+          "gripper_frames_decluttered": 0
+        }
+      },
+      "gates": {
+        "no_nan": {
+          "nan_or_inf_found": false
+        },
+        "timestamp_gaps": {
+          "n_gaps": 0,
+          "non_monotonic": false
+        },
+        "blur_frac_gate": {
+          "blur_frac": 0.08665906499429875,
+          "threshold": 0.1152
+        },
+        "min_length": {
+          "length": 877,
+          "threshold": 300
+        }
+      },
+      "annotations": {
+        "video_quality": {
+          "cam_left_wrist": {
+            "blur_p10_threshold": 19.75985568791284,
+            "mean_blur_weight": 0.9785725214457459,
+            "frac_flicker_candidate": 0.09692132269099202,
+            "frac_overexposed": 0.0
+          }
+        },
+        "torque_review": {
+          "candidate_failure_frames": 7
+        },
+        "structural_outlier": {
+          "available": true,
+          "structural_z": 2.023472278429786,
+          "dominant_feature": "l_nseg",
+          "feature_value": 15.0,
+          "population_median": 12.0,
+          "flagged": false,
+          "z_threshold": 3.5
+        }
+      },
+      "kept": true,
+      "dropped_by": null,
+      "n_frames_in": 1100,
+      "n_frames_out": 877
+    },
+    "44": {
+      "episode_index": 44,
+      "transforms": {
+        "lag_correct": {
+          "frames_lost_to_lag": 5
+        },
+        "dwell_trim": {
+          "boundary_frame": 830,
+          "boundary_source": "gripper_release_knee",
+          "cut_at_frame": 855,
+          "frames_trimmed": 240
+        },
+        "gripper_hysteresis": {
+          "gripper_frames_decluttered": 0
+        }
+      },
+      "gates": {
+        "no_nan": {
+          "nan_or_inf_found": false
+        },
+        "timestamp_gaps": {
+          "n_gaps": 0,
+          "non_monotonic": false
+        },
+        "blur_frac_gate": {
+          "blur_frac": 0.07953216374269007,
+          "threshold": 0.1152
+        },
+        "min_length": {
+          "length": 855,
+          "threshold": 300
+        }
+      },
+      "annotations": {
+        "video_quality": {
+          "cam_left_wrist": {
+            "blur_p10_threshold": 19.75985568791284,
+            "mean_blur_weight": 0.9789321530091225,
+            "frac_flicker_candidate": 0.13450292397660818,
+            "frac_overexposed": 0.0
+          }
+        },
+        "torque_review": {
+          "candidate_failure_frames": 13
+        },
+        "structural_outlier": {
+          "available": true,
+          "structural_z": 3.260038670803543,
+          "dominant_feature": "r_transport_dur",
+          "feature_value": 86.0,
+          "population_median": 57.0,
+          "flagged": false,
+          "z_threshold": 3.5
+        }
+      },
+      "kept": true,
+      "dropped_by": null,
+      "n_frames_in": 1100,
+      "n_frames_out": 855
+    },
+    "45": {
+      "episode_index": 45,
+      "transforms": {
+        "lag_correct": {
+          "frames_lost_to_lag": 5
+        },
+        "dwell_trim": {
+          "boundary_frame": 793,
+          "boundary_source": "labeled",
+          "cut_at_frame": 818,
+          "frames_trimmed": 277
+        },
+        "gripper_hysteresis": {
+          "gripper_frames_decluttered": 0
+        }
+      },
+      "gates": {
+        "no_nan": {
+          "nan_or_inf_found": false
+        },
+        "timestamp_gaps": {
+          "n_gaps": 0,
+          "non_monotonic": false
+        },
+        "blur_frac_gate": {
+          "blur_frac": 0.2176039119804401,
+          "threshold": 0.1152
+        },
+        "min_length": {
+          "length": 818,
+          "threshold": 300
+        }
+      },
+      "annotations": {},
+      "kept": false,
+      "dropped_by": "blur_frac_gate",
+      "n_frames_in": 1100,
+      "n_frames_out": 0
+    },
+    "46": {
+      "episode_index": 46,
+      "transforms": {
+        "lag_correct": {
+          "frames_lost_to_lag": 5
+        },
+        "dwell_trim": {
+          "boundary_frame": 864,
+          "boundary_source": "gripper_release_knee",
+          "cut_at_frame": 889,
+          "frames_trimmed": 206
+        },
+        "gripper_hysteresis": {
+          "gripper_frames_decluttered": 0
+        }
+      },
+      "gates": {
+        "no_nan": {
+          "nan_or_inf_found": false
+        },
+        "timestamp_gaps": {
+          "n_gaps": 0,
+          "non_monotonic": false
+        },
+        "blur_frac_gate": {
+          "blur_frac": 0.140607424071991,
+          "threshold": 0.1152
+        },
+        "min_length": {
+          "length": 889,
+          "threshold": 300
+        }
+      },
+      "annotations": {},
+      "kept": false,
+      "dropped_by": "blur_frac_gate",
+      "n_frames_in": 1100,
+      "n_frames_out": 0
+    },
+    "47": {
+      "episode_index": 47,
+      "transforms": {
+        "lag_correct": {
+          "frames_lost_to_lag": 5
+        },
+        "dwell_trim": {
+          "boundary_frame": 863,
+          "boundary_source": "gripper_release_knee",
+          "cut_at_frame": 888,
+          "frames_trimmed": 207
+        },
+        "gripper_hysteresis": {
+          "gripper_frames_decluttered": 0
+        }
+      },
+      "gates": {
+        "no_nan": {
+          "nan_or_inf_found": false
+        },
+        "timestamp_gaps": {
+          "n_gaps": 0,
+          "non_monotonic": false
+        },
+        "blur_frac_gate": {
+          "blur_frac": 0.17567567567567569,
+          "threshold": 0.1152
+        },
+        "min_length": {
+          "length": 888,
+          "threshold": 300
+        }
+      },
+      "annotations": {},
+      "kept": false,
+      "dropped_by": "blur_frac_gate",
+      "n_frames_in": 1100,
+      "n_frames_out": 0
+    },
+    "48": {
+      "episode_index": 48,
+      "transforms": {
+        "lag_correct": {
+          "frames_lost_to_lag": 5
+        },
+        "dwell_trim": {
+          "boundary_frame": 884,
+          "boundary_source": "gripper_release_knee",
+          "cut_at_frame": 909,
+          "frames_trimmed": 186
+        },
+        "gripper_hysteresis": {
+          "gripper_frames_decluttered": 0
+        }
+      },
+      "gates": {
+        "no_nan": {
+          "nan_or_inf_found": false
+        },
+        "timestamp_gaps": {
+          "n_gaps": 0,
+          "non_monotonic": false
+        },
+        "blur_frac_gate": {
+          "blur_frac": 0.16061606160616063,
+          "threshold": 0.1152
+        },
+        "min_length": {
+          "length": 909,
+          "threshold": 300
+        }
+      },
+      "annotations": {},
+      "kept": false,
+      "dropped_by": "blur_frac_gate",
+      "n_frames_in": 1100,
+      "n_frames_out": 0
+    },
+    "49": {
+      "episode_index": 49,
+      "transforms": {
+        "lag_correct": {
+          "frames_lost_to_lag": 5
+        },
+        "dwell_trim": {
+          "boundary_frame": 809,
+          "boundary_source": "gripper_release_knee",
+          "cut_at_frame": 834,
+          "frames_trimmed": 261
+        },
+        "gripper_hysteresis": {
+          "gripper_frames_decluttered": 0
+        }
+      },
+      "gates": {
+        "no_nan": {
+          "nan_or_inf_found": false
+        },
+        "timestamp_gaps": {
+          "n_gaps": 0,
+          "non_monotonic": false
+        },
+        "blur_frac_gate": {
+          "blur_frac": 0.1498800959232614,
+          "threshold": 0.1152
+        },
+        "min_length": {
+          "length": 834,
+          "threshold": 300
+        }
+      },
+      "annotations": {},
+      "kept": false,
+      "dropped_by": "blur_frac_gate",
+      "n_frames_in": 1100,
+      "n_frames_out": 0
+    }
+  },
+  "summary": {
+    "recipe": "/data/akaush39/open_arm/curated/coffee_aggressive",
+    "episodes_in": 50,
+    "episodes_out": 26,
+    "episodes_dropped": {
+      "0": "blur_frac_gate",
+      "5": "blur_frac_gate",
+      "7": "blur_frac_gate",
+      "10": "blur_frac_gate",
+      "13": "blur_frac_gate",
+      "16": "blur_frac_gate",
+      "17": "blur_frac_gate",
+      "18": "blur_frac_gate",
+      "20": "blur_frac_gate",
+      "21": "blur_frac_gate",
+      "22": "blur_frac_gate",
+      "24": "blur_frac_gate",
+      "25": "blur_frac_gate",
+      "26": "blur_frac_gate",
+      "28": "blur_frac_gate",
+      "34": "blur_frac_gate",
+      "38": "blur_frac_gate",
+      "39": "blur_frac_gate",
+      "42": "blur_frac_gate",
+      "45": "blur_frac_gate",
+      "46": "blur_frac_gate",
+      "47": "blur_frac_gate",
+      "48": "blur_frac_gate",
+      "49": "blur_frac_gate"
+    },
+    "frames_in": 55000,
+    "frames_out": 22639,
+    "frames_retained_frac": 0.4116181818181818,
+    "frames_lost_to_lag_correction": 250,
+    "frames_lost_to_dwell_trim": 10913
+  }
+}

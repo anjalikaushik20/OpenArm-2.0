@@ -1,0 +1,93 @@
+{
+  "mode": "lora",
+  "model": "openvla/openvla-7b",
+  "camera": "cam_left_wrist",
+  "seed": 0,
+  "trainable_params_B": 0.07995392,
+  "total_params_B": 7.541237184,
+  "trainable_pct": 1.060222852685706,
+  "lr": 0.0002,
+  "steps": 150,
+  "batch_size": 4,
+  "grad_accum": 2,
+  "effective_batch": 8,
+  "train_episodes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "val_episodes": [
+    8,
+    9
+  ],
+  "train_frames": 6590,
+  "val_frames": 1831,
+  "n_gpus": 2,
+  "peak_gpu_mem_GB": 9.399178752,
+  "quality_weights": true,
+  "best": {
+    "step": 100,
+    "val_loss": 5.212735137939453,
+    "val_action_mae": 0.08064152347873746
+  },
+  "final": {
+    "step": 150,
+    "train_loss": 2.2487311363220215,
+    "val_loss": 5.482197856903076,
+    "val_action_mae": 0.08173950921457465,
+    "lr": 2.4109081127330453e-08
+  },
+  "select_on": "val_action_mae",
+  "checkpoint_best": "/data/akaush39/open_arm/checkpoints/lora_cam_left_wrist_s0/best",
+  "checkpoint_final": "/data/akaush39/open_arm/checkpoints/lora_cam_left_wrist_s0/final",
+  "wall_time_s": 261.3865282535553,
+  "log": [
+    {
+      "step": 25,
+      "train_loss": 3.739996910095215,
+      "val_loss": 4.870197849273682,
+      "val_action_mae": 0.1282340289784664,
+      "lr": 0.00018941707727137188
+    },
+    {
+      "step": 50,
+      "train_loss": 3.3494889736175537,
+      "val_loss": 5.187547512054444,
+      "val_action_mae": 0.0966361767441953,
+      "lr": 0.00015369220259682894
+    },
+    {
+      "step": 75,
+      "train_loss": 3.0503973960876465,
+      "val_loss": 5.193984565734863,
+      "val_action_mae": 0.083638958177488,
+      "lr": 0.00010269902430613832
+    },
+    {
+      "step": 100,
+      "train_loss": 2.679068088531494,
+      "val_loss": 5.212735137939453,
+      "val_action_mae": 0.08064152347873746,
+      "lr": 5.093843994488918e-05
+    },
+    {
+      "step": 125,
+      "train_loss": 2.80222487449646,
+      "val_loss": 5.484878807067871,
+      "val_action_mae": 0.08333412981696801,
+      "lr": 1.3129573832879493e-05
+    },
+    {
+      "step": 150,
+      "train_loss": 2.2487311363220215,
+      "val_loss": 5.482197856903076,
+      "val_action_mae": 0.08173950921457465,
+      "lr": 2.4109081127330453e-08
+    }
+  ]
+}

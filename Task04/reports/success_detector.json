@@ -1,0 +1,63 @@
+{
+  "what_this_detects": "task COMPLETION (pre vs post), not success-vs-failure -- the dataset has no failure episodes, so a success classifier has no negatives",
+  "encoder": "frozen ImageNet ResNet-18 + logistic regression",
+  "camera": "cam_right_wrist (the arm that performs the terminal placement)",
+  "split": "by EPISODE (train 0-39, test 40-49); a frame split would leak near-duplicates",
+  "n_frames": 2626,
+  "positive_rate": 0.19878141660319879,
+  "ambiguous_band_frames": 25,
+  "test": {
+    "auroc": 1.0,
+    "average_precision": 1.0,
+    "accuracy": 1.0
+  },
+  "controls": {
+    "permuted_label_auroc": 0.5019936204146731,
+    "brightness_only_auroc": 0.7339845826687932,
+    "frame_index_only_auroc": 0.9986266170476696,
+    "hard_window_sweep": {
+      "200": {
+        "n_test": 174,
+        "visual_auroc": 1.0,
+        "clock_auroc": 0.9917989417989418
+      },
+      "150": {
+        "n_test": 126,
+        "visual_auroc": 1.0,
+        "clock_auroc": 0.9843789367598891
+      },
+      "100": {
+        "n_test": 76,
+        "visual_auroc": 1.0,
+        "clock_auroc": 0.959375
+      },
+      "60": {
+        "n_test": 36,
+        "visual_auroc": 1.0,
+        "clock_auroc": 0.8953125
+      }
+    },
+    "tightest_window": 60,
+    "hard_visual_auroc": 1.0,
+    "hard_clock_auroc": 0.8953125,
+    "verdict": "The full-episode AUROC of 1.000 is NOT evidence of a working visual detector: frame index alone scores 0.999 because every episode is 1100 frames with completion in a narrow late window. The hard-window numbers are the ones to read.",
+    "note": "AUROC 1.000 demands controls. Permuted labels must collapse to ~0.5 or the split leaks. frame_index_only is the key one: completion always happens late in an episode, so a clock can score well WITHOUT looking at the image -- if it matches the visual model, the visual model has learned nothing visual."
+  },
+  "detection_latency_frames": {
+    "40": 41,
+    "41": 42,
+    "42": 41,
+    "43": 44,
+    "44": 26,
+    "45": 27,
+    "46": 32,
+    "47": 33,
+    "48": 32,
+    "49": 27
+  },
+  "median_latency_frames": 32.5,
+  "label_sources": {
+    "hand_verified": 3,
+    "detector_derived": 47
+  }
+}

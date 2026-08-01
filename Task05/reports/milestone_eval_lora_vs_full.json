@@ -1,0 +1,268 @@
+{
+  "protocol": "teacher-forced open-loop; model sees REAL observations every frame and its predictions drive nothing. UPPER BOUND on rollout success -- no compounding error.",
+  "criterion": "Task 4 M1-M4: pod grasped -> placed -> basket grasped -> seated, in order, with minimum hold durations",
+  "val_episodes": [
+    8,
+    9
+  ],
+  "n_val_frames": 1831,
+  "ground_truth": {
+    "n_success": 2,
+    "n_episodes": 2,
+    "milestones_hit": [
+      4,
+      4
+    ],
+    "per_episode": {
+      "8": {
+        "milestones": {
+          "M1_pod_grasped": 73,
+          "M2_pod_placed": 570,
+          "M3_basket_grasped": 747,
+          "M4_basket_seated": 812
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "9": {
+        "milestones": {
+          "M1_pod_grasped": 80,
+          "M2_pod_placed": 226,
+          "M3_basket_grasped": 861,
+          "M4_basket_seated": 966
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      }
+    }
+  },
+  "quantisation_ceiling": {
+    "n_success": 2,
+    "n_episodes": 2,
+    "milestones_hit": [
+      4,
+      4
+    ],
+    "per_episode": {
+      "8": {
+        "milestones": {
+          "M1_pod_grasped": 73,
+          "M2_pod_placed": 570,
+          "M3_basket_grasped": 747,
+          "M4_basket_seated": 812
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "9": {
+        "milestones": {
+          "M1_pod_grasped": 80,
+          "M2_pod_placed": 226,
+          "M3_basket_grasped": 861,
+          "M4_basket_seated": 966
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      }
+    }
+  },
+  "frozen_action_closed_loop": {
+    "n_success": 0,
+    "n_episodes": 2,
+    "milestones_hit": [
+      0,
+      0
+    ],
+    "per_episode": {
+      "8": {
+        "milestones": {
+          "M1_pod_grasped": null,
+          "M2_pod_placed": null,
+          "M3_basket_grasped": null,
+          "M4_basket_seated": null
+        },
+        "n_milestones_hit": 0,
+        "staged_score": "0/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": false
+      },
+      "9": {
+        "milestones": {
+          "M1_pod_grasped": null,
+          "M2_pod_placed": null,
+          "M3_basket_grasped": null,
+          "M4_basket_seated": null
+        },
+        "n_milestones_hit": 0,
+        "staged_score": "0/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": false
+      }
+    }
+  },
+  "predict_previous_teacher_forced": {
+    "n_success": 2,
+    "n_episodes": 2,
+    "milestones_hit": [
+      4,
+      4
+    ],
+    "per_episode": {
+      "8": {
+        "milestones": {
+          "M1_pod_grasped": 74,
+          "M2_pod_placed": 571,
+          "M3_basket_grasped": 748,
+          "M4_basket_seated": 813
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      },
+      "9": {
+        "milestones": {
+          "M1_pod_grasped": 81,
+          "M2_pod_placed": 227,
+          "M3_basket_grasped": 862,
+          "M4_basket_seated": 967
+        },
+        "n_milestones_hit": 4,
+        "staged_score": "4/4",
+        "order_ok": true,
+        "order_violations": [],
+        "success": true
+      }
+    }
+  },
+  "policies": {
+    "lora_cam_left_wrist_s0": {
+      "n_success": 0,
+      "n_episodes": 2,
+      "milestones_hit": [
+        4,
+        4
+      ],
+      "per_episode": {
+        "8": {
+          "milestones": {
+            "M1_pod_grasped": 71,
+            "M2_pod_placed": 572,
+            "M3_basket_grasped": 571,
+            "M4_basket_seated": 572
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": false,
+          "order_violations": [
+            "basket held only 1 frames (<25) -- dropped, not seated"
+          ],
+          "success": false
+        },
+        "9": {
+          "milestones": {
+            "M1_pod_grasped": 80,
+            "M2_pod_placed": 592,
+            "M3_basket_grasped": 853,
+            "M4_basket_seated": 855
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": false,
+          "order_violations": [
+            "basket held only 2 frames (<25) -- dropped, not seated"
+          ],
+          "success": false
+        }
+      },
+      "pooled_action_mae": 0.055184345852645485,
+      "checkpoint": "/data/akaush39/open_arm/checkpoints/lora_cam_left_wrist_s0/best",
+      "gripper_jitter": {
+        "left_frames_exceeding_demo_max_step": 140,
+        "left_max_step_pred": 0.5857560299436251,
+        "left_max_step_true": 0.05564063787460327,
+        "left_step_ratio_pred_over_true": 10.527485886551792,
+        "left_direction_reversals_pred": 671,
+        "left_direction_reversals_true": 288,
+        "right_frames_exceeding_demo_max_step": 128,
+        "right_max_step_pred": 0.47157542255579254,
+        "right_max_step_true": 0.03554821014404297,
+        "right_step_ratio_pred_over_true": 13.265799336870899,
+        "right_direction_reversals_pred": 647,
+        "right_direction_reversals_true": 78
+      }
+    },
+    "full_cam_left_wrist_s0": {
+      "n_success": 0,
+      "n_episodes": 2,
+      "milestones_hit": [
+        4,
+        4
+      ],
+      "per_episode": {
+        "8": {
+          "milestones": {
+            "M1_pod_grasped": 74,
+            "M2_pod_placed": 576,
+            "M3_basket_grasped": 709,
+            "M4_basket_seated": 710
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": false,
+          "order_violations": [
+            "basket held only 1 frames (<25) -- dropped, not seated"
+          ],
+          "success": false
+        },
+        "9": {
+          "milestones": {
+            "M1_pod_grasped": 80,
+            "M2_pod_placed": 600,
+            "M3_basket_grasped": 860,
+            "M4_basket_seated": 861
+          },
+          "n_milestones_hit": 4,
+          "staged_score": "4/4",
+          "order_ok": false,
+          "order_violations": [
+            "basket held only 1 frames (<25) -- dropped, not seated"
+          ],
+          "success": false
+        }
+      },
+      "pooled_action_mae": 0.054325223784002015,
+      "checkpoint": "/data/akaush39/open_arm/checkpoints/full_cam_left_wrist_s0/best",
+      "gripper_jitter": {
+        "left_frames_exceeding_demo_max_step": 81,
+        "left_max_step_pred": 0.5357165700991948,
+        "left_max_step_true": 0.05564063787460327,
+        "left_step_ratio_pred_over_true": 9.628152921368978,
+        "left_direction_reversals_pred": 635,
+        "left_direction_reversals_true": 288,
+        "right_frames_exceeding_demo_max_step": 134,
+        "right_max_step_pred": 0.48047307203797734,
+        "right_max_step_true": 0.03554821014404297,
+        "right_step_ratio_pred_over_true": 13.516097437566577,
+        "right_direction_reversals_pred": 739,
+        "right_direction_reversals_true": 78
+      }
+    }
+  },
+  "headline": "Both checkpoints reach all 4 milestones but score 0/2 success: the predicted gripper command chatters, releasing 1-2 frames after grasping. Pooled MAE (0.055) is blind to this because the gripper is 2 of 14 dims and each spike lasts one frame."
+}

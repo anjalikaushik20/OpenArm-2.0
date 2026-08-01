@@ -1,0 +1,22 @@
+# Default recipe. Two transforms bite (lag_correct, dwell_trim); the rest are defensive and
+# expected to be near-no-ops on this dataset (see README "Step 0" / filter-set justification).
+dataset:
+  repo_id: lerobot/aloha_static_coffee
+  out: /data/akaush39/open_arm/curated/coffee_conservative
+
+transforms:
+  - {name: lag_correct, shift_frames: -5}
+  - {name: dwell_trim, source: completion_frame, fallback: gripper_release_knee, pad_frames: 25}
+  - {name: gripper_hysteresis, band: 0.15}
+
+gates:
+  - {name: no_nan}
+  - {name: timestamp_gaps, tolerance_s: 0.03}
+  - {name: min_length, frames: 100}
+
+annotations:
+  - {name: video_quality, cameras: [cam_left_wrist, cam_high], blur_pct: 10}
+  - {name: torque_review}
+  - {name: structural_outlier, z_threshold: 3.5}
+
+smoothing: {enabled: false}   # see README -- off by default, on purpose

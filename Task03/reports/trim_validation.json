@@ -1,0 +1,26 @@
+{
+  "n_labeled": 3,
+  "speed_knee": {
+    "mae_frames": 227.66666666666666,
+    "per_episode_error": {
+      "0": 252,
+      "10": 195,
+      "45": 236
+    },
+    "verdict": "REJECTED as default fallback -- see dwell_trim.py docstring. Every episode has a large, fast reset-to-home motion burst around frame 900-1050 (peak speed 1.8-2.1) well after task completion; speed_knee's activity floor finds the end of THAT, not the end of the task."
+  },
+  "gripper_release_knee": {
+    "mae_frames": 1.0,
+    "per_episode_error": {
+      "0": 1,
+      "10": 1,
+      "45": 1
+    },
+    "episodes_with_second_spurious_gripper_cycle": 48,
+    "of_total_episodes": 50,
+    "verdict": "ADOPTED as default fallback. First release after first grasp on the right gripper channel (Task 2 established this is where the task completes). Deliberately NOT last release: the reset-to-home burst jostles the gripper into a second, spurious cycle in 48/50 episodes, which would silently reintroduce most of speed_knee's error if using last-release instead."
+  },
+  "cumulative_speed_mass_fraction_by_frame_900": 0.8374823435819738,
+  "interpretation": "The pooled speed trace shows NO discrete idle plateau anywhere in the 1100 frames -- it never drops near zero, not even well after the hand-verified completion_frame markers (~800-900): two motion humps (left-arm pod sub-task ~0-300, right-arm basket sub-task ~350-650), then sustained moderate speed (0.5-0.8) through the 'retreat' region, only easing slightly in the final ~50 frames. This resolves Task 1's contradiction differently than expected: the idle-padding speed threshold found almost no padding (7/50 episodes) because there genuinely ISN'T a near-zero-velocity dwell region in a typical episode -- not because it was looking in the wrong place. Task 1's duplicate-frame/near-static VIDEO finding (65-75% of frames near-static by dHash) is therefore better explained by small/localized motion (e.g. gripper-only movement) not producing large frame-to-frame pixel change, rather than by genuine joint-velocity dwelling -- 'visually near-static' and 'joint-velocity near-zero' are different claims, and only the first one holds here.",
+  "caveat": "n=3 hand-labeled episodes is a small validation set for both MAE numbers -- read as indicative, not a tight confidence interval. The direction of the result (gripper_release_knee dramatically better than speed_knee) is not in doubt given the mechanism is directly observable in the speed traces themselves, independent of the labeled sample size."
+}

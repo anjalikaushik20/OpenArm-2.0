@@ -1,0 +1,16 @@
+# No transforms, no gates -- annotations only. 100% retention by construction; the baseline
+# every other recipe's retention/distribution-shift numbers are measured against.
+dataset:
+  repo_id: lerobot/aloha_static_coffee
+  out: /data/akaush39/open_arm/curated/coffee_audit_only
+
+transforms: []
+
+gates: []
+
+annotations:
+  - {name: video_quality, cameras: [cam_left_wrist], blur_pct: 10}
+  - {name: torque_review}
+  - {name: structural_outlier, z_threshold: 3.5}
+
+smoothing: {enabled: false}

@@ -1,0 +1,6 @@
+{
+  "_note": "Hand-verified completion_frame labels, in STATE-frame terms. Each was determined by decoding cam_right_wrist thumbnails around the candidate window and visually confirming the release-into-basket moment (video frame 833/909/798 for episodes 0/10/45 respectively) -- not guessed, not blindly trusted from the weak-label detector. Episode 0 was checked in Task 2's fine-grained wrist-cam review; episodes 10 and 45 were checked in Task 3 Step 2, both the same way. This is n=3 out of 50 -- stated as such throughout, not represented as full coverage. CORRECTED: video lags state by 5 frames (Task 2 measurement), so the raw video-frame reading was shifted -5 to get the state-frame boundary dwell_trim actually consumes (video_frame_seen - 5 = state_frame_true). Uncorrected values were 833, 909, 798.",
+  "0": 828,
+  "10": 904,
+  "45": 793
+}

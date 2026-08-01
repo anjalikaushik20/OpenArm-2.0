@@ -1,0 +1,100 @@
+{
+  "definition_of_done": "python -m pipeline.run --config configs/conservative.yaml produces a report; --write-video additionally produces a dataset LeRobotDataset() loads without modification.",
+  "recipes": {
+    "audit_only": {
+      "recipe": "/data/akaush39/open_arm/curated/coffee_audit_only",
+      "episodes_in": 50,
+      "episodes_out": 50,
+      "episodes_dropped": {},
+      "frames_in": 55000,
+      "frames_out": 55000,
+      "frames_retained_frac": 1.0,
+      "frames_lost_to_lag_correction": 0,
+      "frames_lost_to_dwell_trim": 0
+    },
+    "conservative": {
+      "recipe": "/data/akaush39/open_arm/curated/coffee_conservative",
+      "episodes_in": 50,
+      "episodes_out": 50,
+      "episodes_dropped": {},
+      "frames_in": 55000,
+      "frames_out": 43837,
+      "frames_retained_frac": 0.7970363636363637,
+      "frames_lost_to_lag_correction": 250,
+      "frames_lost_to_dwell_trim": 10913
+    },
+    "aggressive": {
+      "recipe": "/data/akaush39/open_arm/curated/coffee_aggressive",
+      "episodes_in": 50,
+      "episodes_out": 26,
+      "episodes_dropped": {
+        "0": "blur_frac_gate",
+        "5": "blur_frac_gate",
+        "7": "blur_frac_gate",
+        "10": "blur_frac_gate",
+        "13": "blur_frac_gate",
+        "16": "blur_frac_gate",
+        "17": "blur_frac_gate",
+        "18": "blur_frac_gate",
+        "20": "blur_frac_gate",
+        "21": "blur_frac_gate",
+        "22": "blur_frac_gate",
+        "24": "blur_frac_gate",
+        "25": "blur_frac_gate",
+        "26": "blur_frac_gate",
+        "28": "blur_frac_gate",
+        "34": "blur_frac_gate",
+        "38": "blur_frac_gate",
+        "39": "blur_frac_gate",
+        "42": "blur_frac_gate",
+        "45": "blur_frac_gate",
+        "46": "blur_frac_gate",
+        "47": "blur_frac_gate",
+        "48": "blur_frac_gate",
+        "49": "blur_frac_gate"
+      },
+      "frames_in": 55000,
+      "frames_out": 22639,
+      "frames_retained_frac": 0.4116181818181818,
+      "frames_lost_to_lag_correction": 250,
+      "frames_lost_to_dwell_trim": 10913
+    }
+  },
+  "trim_boundary_validation": {
+    "n_hand_labeled": 3,
+    "speed_knee_mae_frames": 227.66666666666666,
+    "speed_knee_verdict": "REJECTED as default fallback -- see dwell_trim.py docstring. Every episode has a large, fast reset-to-home motion burst around frame 900-1050 (peak speed 1.8-2.1) well after task completion; speed_knee's activity floor finds the end of THAT, not the end of the task.",
+    "gripper_release_knee_mae_frames": 1.0,
+    "gripper_release_knee_verdict": "ADOPTED as default fallback. First release after first grasp on the right gripper channel (Task 2 established this is where the task completes). Deliberately NOT last release: the reset-to-home burst jostles the gripper into a second, spurious cycle in 48/50 episodes, which would silently reintroduce most of speed_knee's error if using last-release instead."
+  },
+  "distribution_shift": {
+    "mean_ks_statistic": {
+      "conservative": 0.08323310021866723,
+      "aggressive": 0.10188582838602274
+    },
+    "interpretation": "conservative's shift is NOT negligible and should not be reported as such: trimming post-completion content removes ~20% of frames, and that content is real robot motion (the reset-to-home sweep) with real action values, so removing it genuinely removes a mode from the action distribution. That is the INTENDED effect -- a policy should not learn 'after releasing, execute a large sweep back to home' as part of the task -- but it is a deliberate, reported distribution change, not a free lunch. aggressive shifts further still: on top of the same trim it drops the blurriest-quartile episodes, and blur correlates with joint speed at r=-0.367 (Task 1), so it additionally biases against fast-motion episodes. The gap between the two is the cost attributable to blur-filtering specifically."
+  },
+  "lerobot_dataset_proof": {
+    "repo_id": "local/coffee_conservative",
+    "root": "/data/akaush39/open_arm/curated/coffee_conservative",
+    "num_episodes": 10,
+    "num_frames": 8421,
+    "fps": 50,
+    "note": "Full 50-episode analysis/report runs on all episodes at the state level (cheap, no video decode). Video re-encoding was run for a 10-episode subset (episodes 0-9) per the plan's own guidance to process fewer episodes completely rather than many partially -- video decode+re-encode is the compute-expensive step. Verified loadable with LeRobotDataset() in a fresh process; 6/7 alignment tests pass on this output (1 skip: only one camera in this subset, so the cross-camera check has nothing to compare against).",
+    "features": [
+      "observation.state",
+      "action",
+      "observation.effort",
+      "review.torque_candidate",
+      "observation.images.cam_left_wrist",
+      "quality.cam_left_wrist.blur_weight",
+      "quality.cam_left_wrist.flicker_candidate",
+      "quality.cam_left_wrist.overexposed"
+    ]
+  },
+  "figures": [
+    "reports/figs/pooled_speed_vs_frame_index.png",
+    "reports/figs/action_histogram_before_after.png",
+    "reports/figs/retention_waterfall.png"
+  ]
+}
