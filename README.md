@@ -47,3 +47,7 @@ conda install -y ffmpeg -c conda-forge
 ```
 
 Per-task reproduction commands are in each task's README.
+
+### Preserved artifacts
+
+The final full and LoRA checkpoints are available in the private [Hugging Face checkpoint repository](https://huggingface.co/anjali209/openarm-coffee-final-checkpoints); the complete curated dataset is in the private [Hugging Face dataset repository](https://huggingface.co/datasets/anjali209/openarm-coffee-curated). Access requires permission. `Task03/artifacts/coffee_conservative/` contains the smaller metadata and tabular files; its videos are in the dataset repository. The selected best-validation models remain linked in [Task 5](Task05/README.md).
