@@ -17,3 +17,7 @@ The generated Task01 frame-score/state parquet files and Task05 predicted-action
 The final full and LoRA checkpoints are in the private [OpenArm final checkpoints repository](https://huggingface.co/anjali209/openarm-coffee-final-checkpoints), under `full/` and `lora/`; all 28 local files were checked against their remote content hashes. These are separate from the publicly published best-validation checkpoints above. The curated dataset, including all four videos, is in the private [curated dataset repository](https://huggingface.co/datasets/anjali209/openarm-coffee-curated); all nine files were checked against remote hashes. Access requires permission to the private repositories. Task03/artifacts/coffee_conservative contains its non-video metadata and tabular data; retrieve videos from Hugging Face using the original paths.
 
 The user chose not to retain intermediate checkpoints. The ignored local `Task05/scripts/push_to_hub.sh` was not published because an automated scan found a possible credential; do not commit it without a proper secret review. The prior note that final snapshots and dataset had not been verified predates this update.
+
+## Final snapshots removed (2026-12-21)
+
+At the user’s request, the private `anjali209/openarm-coffee-final-checkpoints` repository and its final full and LoRA snapshots were deleted. The two public best-validation models linked above remain available, and the private curated dataset is unchanged. Earlier notes describing final snapshot availability are historical.
