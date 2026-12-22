@@ -21,3 +21,7 @@ The user chose not to retain intermediate checkpoints. The ignored local `Task05
 ## Final snapshots removed (2026-12-21)
 
 At the user’s request, the private `anjali209/openarm-coffee-final-checkpoints` repository and its final full and LoRA snapshots were deleted. The two public best-validation models linked above remain available, and the private curated dataset is unchanged. Earlier notes describing final snapshot availability are historical.
+
+## Local environment cleanup (2026-12-21)
+
+The local `openarm-task1` Conda environment and its symlink were removed after checking for active use. `ENVIRONMENT_INVENTORY.md` records package names, versions and Conda builds; it is an inventory rather than a reproducible lockfile. The local OpenArm repository and data folders had already been removed. The public best-validation models and private curated dataset remain available at the links above.
