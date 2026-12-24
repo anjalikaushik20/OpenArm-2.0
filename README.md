@@ -1,43 +1,21 @@
-# OpenArm 2.0 — Egocentric Data & Teleoperation Pipeline
+# OpenArm 2.0: Robot Data Pipeline and VLA Fine-Tuning
 
-Take-home submission.
+An end-to-end pipeline for robot demonstration data: audit it, label it, curate it, plan the evaluation, and fine-tune a vision-language-action model (OpenVLA-7B) on the result.
 
-**Dataset:** `lerobot/aloha_static_coffee` — 50 teleoperated demonstrations of a bimanual ALOHA arm
-making coffee. Each episode: 1,100 frames @ 50 fps, 14-D joint state/action/effort, 4 cameras
-(2 third-person, 2 wrist-mounted "egocentric").
+It uses [`lerobot/aloha_static_coffee`](https://huggingface.co/datasets/lerobot/aloha_static_coffee): 50 teleoperated demonstrations of a two-arm ALOHA robot making coffee, with 1,100 frames per episode at 50 fps, 14-dimensional joint data and 4 cameras.
 
-*What the data is, and what Task 2 adds to it: four synchronised camera streams (two third-person,
-two wrist), the weak-label segment tracks derived from them, and the gripper/speed/effort traces
-they come from — all on one timebase. Everything in Tasks 3–5 is built on these three layers.*
+![Camera frames from one episode](Task02/reports/figs/ep000_contact_sheet.png)
 
-![Camera Captures](Task02/reports/figs/ep000_contact_sheet.png)
+## Pipeline
 
----
-
-## The five tasks
-
-| Task | Description | Detail |
+| Stage | What it does | Result |
 |---|---|---|
-| **1 Audit** | Identifying Quality Issues | [Task01](Task01/README.md) |
-| **2 Labeling design** | 3-level schema, weak labeler, inter-annotator agreement | [Task02](Task02/README.md) |
-| **3 Curation pipeline** | Config-driven filters → a valid `LeRobotDataset` | [Task03](Task03/README.md) |
-| **4 Evaluation design** | 3-tier protocol, success criterion, completion detector | [Task04](Task04/README.md) |
-| **5 VLA fine-tuning** | OpenVLA-7B, LoRA **and** full-parameter finetuning | [Task05](Task05/README.md) |
----
+| [1. Audit](Task01/README.md) | Checks data quality | 5 findings, 2 of which justify removing data |
+| [2. Labeling](Task02/README.md) | Three-level schema with a weak labeler | About 10 segments proposed per episode without human input |
+| [3. Curation](Task03/README.md) | Config-driven filters | A valid `LeRobotDataset` with 79.7% of frames kept |
+| [4. Evaluation](Task04/README.md) | Three-tier protocol with a success criterion | Milestone-based success metric |
+| [5. Fine-tuning](Task05/README.md) | OpenVLA-7B, LoRA and full-parameter | [LoRA model](https://huggingface.co/anjali209/openvla-7b-aloha-coffee-lora), [full fine-tune](https://huggingface.co/anjali209/openvla-7b-aloha-coffee-full) |
 
-## Repository
-
-Every task is a self-contained directory with the same shape — `pipeline/` or `scripts/` for code,
-`reports/` for measured output, `README.md` for the derivation, `tests/` where there is something to
-assert.
-
-```
-Task01/  Dataset audit       pipeline/step1..step10        tests/ (8)
-Task02/  Labeling design     pipeline/weak_labels.py       tests/ (3)
-Task03/  Curation pipeline   pipeline/filters/ + configs/  tests/ (16)
-Task04/  Evaluation design   scripts/
-Task05/  VLA fine-tuning     scripts/
-```
 ## Setup
 
 ```bash
@@ -46,8 +24,10 @@ pip install -r requirements.txt
 conda install -y ffmpeg -c conda-forge
 ```
 
-Per-task reproduction commands are in each task's README.
+Commands to reproduce each stage are in that stage's README.
 
-### Preserved artifacts
+## Repository layout
 
-The complete curated dataset is in the private [Hugging Face dataset repository](https://huggingface.co/datasets/anjali209/openarm-coffee-curated). The final training snapshots were removed at the owner’s request; the best-validation models remain available. Access requires permission. `Task03/artifacts/coffee_conservative/` contains the smaller metadata and tabular files; its videos are in the dataset repository. The selected best-validation models remain linked in [Task 5](Task05/README.md).
+Each `Task` folder stands alone, with code in `pipeline/` or `scripts/`, measured output in `reports/`, and tests in `tests/` where they apply (Tasks 1 to 3).
+
+`Task03/artifacts/coffee_conservative/` holds the curated metadata and tables. The matching videos are in a private Hugging Face dataset.
