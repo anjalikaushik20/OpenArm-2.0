@@ -23,7 +23,7 @@ import numpy as np
 
 from pipeline.registry import register
 
-TASK2_WEAK_LABELS = Path("/home/asurite.ad.asu.edu/akaush39/OpenArm/Task02/reports/weak_labels.json")
+TASK2_WEAK_LABELS = Path(__file__).resolve().parents[3] / "Task02" / "reports" / "weak_labels.json"
 
 # Feature selection is deliberate, not "z-score everything". Auditing all 20 extractable
 # phase features found three failure modes that a naive implementation walks straight into:

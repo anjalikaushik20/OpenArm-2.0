@@ -31,7 +31,7 @@ import numpy as np
 import torch
 from torch.utils.data import Dataset
 
-TASK3 = Path("/home/asurite.ad.asu.edu/akaush39/OpenArm/Task03")
+TASK3 = Path(__file__).resolve().parents[2] / "Task03"
 sys.path.insert(0, str(TASK3))
 
 CURATED_ROOT = Path("/data/akaush39/open_arm/curated/coffee_conservative")

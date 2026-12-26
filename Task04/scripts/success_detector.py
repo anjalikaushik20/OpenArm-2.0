@@ -38,8 +38,8 @@ N_EPISODES = 50
 STRIDE = 20          # ~1 frame per 0.4 s; 55 frames/episode is plenty for a linear probe
 PAD = 25             # frames around the boundary treated as ambiguous and dropped
 
-TASK2 = Path("/home/asurite.ad.asu.edu/akaush39/OpenArm/Task02/reports/weak_labels.json")
-TASK3 = Path("/home/asurite.ad.asu.edu/akaush39/OpenArm/Task03/reports/completion_frames.json")
+TASK2 = ROOT.parent / "Task02" / "reports" / "weak_labels.json"
+TASK3 = ROOT.parent / "Task03" / "reports" / "completion_frames.json"
 
 
 def completion_frames():

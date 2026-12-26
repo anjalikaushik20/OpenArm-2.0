@@ -189,7 +189,8 @@ Four gates fire on 0/50 real episodes. Untested code that never fires is not evi
 | 5 untouched real episodes | all four | **all pass** ✓ |
 | Injected 15-frame gripper chatter | `gripper_hysteresis` | smoothed ✓, real signal untouched ✓ |
 
-Both `gripper_hysteresis` bugs above were caught by this harness.
+Building this filter exposed two bugs in earlier versions of it. Both are described in
+`pipeline/filters/gripper_hysteresis.py`.
 
 ---
 
@@ -249,7 +250,7 @@ reports/
   completion_frames.json           # 3 hand-verified labels, state-frame terms
   trim_validation.json             # speed_knee vs gripper_release_knee
   distribution_shift.json          # KS per joint per recipe
-  figs/                            # the 3 figures above
+  figs/                            # the 4 figures above
 tests/                             # 16 passed (alignment + synthetic corruption)
 
 /data/akaush39/open_arm/           # OUTSIDE the repo — large, regenerable

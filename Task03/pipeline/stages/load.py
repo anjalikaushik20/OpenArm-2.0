@@ -12,7 +12,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 from pipeline.compat import LeRobotDataset
 
-TASK1_REPORTS = Path("/home/asurite.ad.asu.edu/akaush39/OpenArm/Task01/reports")
+TASK1_REPORTS = Path(__file__).resolve().parents[3] / "Task01" / "reports"
 
 JOINT_NAMES = [
     f"{side}_{j}"

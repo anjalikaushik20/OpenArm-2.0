@@ -35,8 +35,8 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
-TASK2 = Path("/home/asurite.ad.asu.edu/akaush39/OpenArm/Task02")
-TASK3 = Path("/home/asurite.ad.asu.edu/akaush39/OpenArm/Task03")
+TASK2 = ROOT.parent / "Task02"
+TASK3 = ROOT.parent / "Task03"
 
 # Task 2 and Task 3 both ship a package literally named `pipeline`, so putting both on sys.path
 # makes one silently shadow the other. Load Task 2's weak labeler by file path instead -- this is

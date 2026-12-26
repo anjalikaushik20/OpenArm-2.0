@@ -46,6 +46,7 @@ spread. This is why a pooled per-joint error metric is misleading in Task 5.*
 
 *Both distributions are smooth and single-tailed, with no separated outlier population. A p99.9
 threshold here cuts into the body of the distribution rather than isolating defects.*
+
 ---
 
 ### What would you filter before training? Identify at least 3 quality issues
@@ -228,7 +229,7 @@ reports/
   alignment_lag.json            # finding #2: +5 frames, 3 speed estimators
   schema_recon.json  audit_summary_state.json  video_quality_summary.json
   blur_velocity_correlation.json
-  figs/                         # the 8 figures embedded above
+  figs/                         # the 5 figures embedded above
 tests/test_integrity.py         # 8/8 (6 structural + next.done + temporal lag)
 notebooks/01_audit.ipynb        # executed walkthrough
 ```

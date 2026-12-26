@@ -57,7 +57,7 @@ import numpy as np
 import torch
 
 ROOT = Path(__file__).resolve().parent.parent
-TASK4 = Path("/home/asurite.ad.asu.edu/akaush39/OpenArm/Task04")
+TASK4 = ROOT.parent / "Task04"
 sys.path.insert(0, str(ROOT / "scripts"))
 
 # Load Task 4's criterion by path: Task04/scripts is not a package and several tasks ship modules

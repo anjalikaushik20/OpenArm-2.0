@@ -35,8 +35,8 @@ episodes, with episode-level held-out validation and saved checkpoints.
 Full fine-tuning 7.54B parameters matched LoRA's 80M, at 4× the memory and the same wall time.
 Confirmed two ways: a 3-seed test at 300 steps, and this full-epoch run.
 
-> Task-level evaluation of these checkpoints is not covered here — see **Task 4** for the evaluation
-> protocol and its results.
+> Action error alone does not show whether the task would succeed. See [Milestone scores](#milestone-scores)
+> below, which apply the [Task 4](../Task04/README.md) criterion to both checkpoints.
 
 ---
 
@@ -114,6 +114,22 @@ then climbs +52%; action MAE keeps improving to 3500 then flattens. CE punishes
 confident-but-wrong *token* predictions, so the model grows miscalibrated while its *decoded action*
 holds. For a control policy the decoded action is what executes, so `--select-on val_action_mae` is the
 default. Either way, **training past ~3500 steps bought nothing.**
+
+### Milestone scores
+
+`scripts/evaluate_milestones.py` scores both checkpoints with Task 4's M1–M4 criterion. This is
+teacher-forced: the model sees the real camera frame at every step and its predictions drive nothing,
+so the scores are an upper bound on rollout success.
+
+| Episodes | LoRA | Full FT | Source |
+|---|---|---|---|
+| **Held-out (8, 9)** | **0/2** | **0/2** | `reports/milestone_eval_lora_vs_full.json` |
+| All 50 (48 seen in training) | 41/50 | 44/50 | `reports/milestone_eval_all50.json` |
+
+On the held-out episodes both checkpoints reach all four milestones, but the predicted gripper command
+chatters and releases the basket 1–2 frames after grasping it, so the minimum-hold rule rejects them.
+Pooled action MAE does not show this: the gripper is 2 of 14 dimensions and each spike lasts one frame.
+No simulated or real-robot rollout has been run.
 
 ---
 
@@ -201,7 +217,6 @@ CUDA_VISIBLE_DEVICES=0,1 python scripts/finetune_full.py --mode lora --seed 0 \
     --max-steps 5250 --batch-size 4 --grad-accum 2 --eval-every 250 --save-every 1000
 CUDA_VISIBLE_DEVICES=0,1 python scripts/finetune_full.py --mode full --seed 0 \
     --max-steps 5250 --batch-size 4 --grad-accum 2 --eval-every 250 --save-every 1000
-
 ```
 
 ```
@@ -209,7 +224,9 @@ scripts/vla_data.py       # curated dataset -> VLA batches; action tokenisation;
 scripts/finetune_full.py  # FULL vs LoRA, 2-GPU sharding, --seed, --save-every
 scripts/finetune_vla.py   # earlier LoRA-only script; kept for the camera/quality ablations
 reports/fullft_*.json     # validation curves, snapshots, checkpoint paths
+scripts/evaluate_milestones.py  # both checkpoints scored with Task 4's milestone criterion
+scripts/evaluate_checkpoint.py  # action MAE of one checkpoint against simple baselines
+scripts/push_to_hub.py    # publishes the best checkpoints
+reports/milestone_eval_*.json   # milestone scores: held-out episodes and all 50
 reports/action_stats_curated.json
-
-Evaluation scripts and their results live with the protocol in Task 4.
 ```

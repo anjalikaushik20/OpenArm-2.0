@@ -67,6 +67,22 @@ drift from the labeling task's.
    (0.5 s), set from the data — the fastest genuine basket transport is 50 frames, the failure it
    must catch is 6.
 
+#### The completion detector
+
+`scripts/success_detector.py` → `reports/success_detector.json`
+
+A frozen ResNet-18 with a logistic probe on `cam_right_wrist` separates frames before and after task
+completion (train episodes 0–39, test 40–49). It detects completion, not success versus failure,
+because the dataset has no failed episodes.
+
+| Test frames | Visual AUROC | Frame index only |
+|---|---|---|
+| Full episodes | 1.000 | 0.999 |
+| Within ±60 frames of completion (n = 36) | 1.000 | 0.895 |
+
+The full-episode score is not evidence of a working visual detector, since a clock scores almost the
+same. The narrow-window comparison is the one to read. Median detection latency is 32.5 frames.
+
 ### Tier 2 — Rollouts in simulation
 
 Success criteria are the **M1–M4 milestones above**, already implemented and validated offline. A
@@ -176,7 +192,8 @@ reports/success_detector.json  # AUROC, AP, latency, controls, window sweep
 ```
 
 Task 5 applies the criterion to real checkpoints — `Task05/scripts/evaluate_milestones.py` imports it
-from here **by path**, so what is validated above is exactly what scores the policies.
+from here **by path**, so what is validated above is exactly what scores the policies. The scores are in
+[Task 5](../Task05/README.md#milestone-scores).
 
 ---
 
